@@ -45,7 +45,7 @@ function portLeaf(id, label, description, cameraDistance) {
 const SCENE_TREE = {
   id: 'laptop',
   label: '笔记本电脑',
-  description: 'ThinkPad X1 Carbon Gen 11(21HM)的 14 英寸机身:315.6×222.5mm,合盖 15.4mm,前薄后厚。顶盖是碳纤维增强塑料的哑光深黑,掌托与底盖是镁合金加黑涂层——不是银色拉丝铝。屏幕有效区 301.6×188.5mm(16:10,防眩光),键盘 19.05mm 键距、1.5mm 键程并带 TrackPoint 红帽与三只实体按键,触控板 110×65mm 黑玻璃。左侧双 Thunderbolt 4、HDMI、USB-A,右侧 USB-A、耳麦孔、Nano 锁孔都真实开在墙板上;后缘两片排风格栅。点击机身可进入内部(维修姿态:底面朝上)。',
+  description: 'Ember 14(EM1401,尺寸与结构参考 X1 Carbon Gen 11)的 14 英寸机身:315.6×222.5mm,合盖 15.4mm,前薄后厚。顶盖是碳纤维增强塑料的哑光深黑,掌托与底盖是镁合金加黑涂层——不是银色拉丝铝。屏幕有效区 301.6×188.5mm(16:10,防眩光),键盘 19.05mm 键距、1.5mm 键程并带 TrackPoint 红帽与三只实体按键,触控板 110×65mm 黑玻璃。左侧双 Thunderbolt 4、HDMI、USB-A,右侧 USB-A、耳麦孔、Nano 锁孔都真实开在墙板上;后缘两片排风格栅。点击机身可进入内部(维修姿态:底面朝上)。',
   // R2(C05):首屏主体占安全区 ~72%(spec 3 整机完整观察 70–85%)。
   // 实测校准:5.8→投影宽 0.452,4.2→约 0.62×全宽 ≈ 0.72×安全区宽
   cameraDistance: 4.2,
@@ -493,7 +493,7 @@ const SCENE_TREE = {
 
 /* ---------- G2:真实规格数据(按节点 id 挂载;来源 docs/reference-device.md) ---------- */
 const SPECS = {
-  laptop: { '机型': 'ThinkPad X1 Carbon Gen 11 · 21HM', '机身': '315.6 × 222.5 × 15.36 mm', '重量': '1.12 kg', '屏幕': '14" 2240×1400 60Hz IPS', '电池': '57 Wh' },
+  laptop: { '机型': 'Ember 14 · EM1401(参考 X1C G11 · 21HM)', '机身': '315.6 × 222.5 × 15.36 mm', '重量': '1.12 kg', '屏幕': '14" 2240×1400 60Hz IPS', '电池': '57 Wh' },
   interior: { '主板': '298 × 106 mm(结构近似)', '电池': '57 Wh · 螺丝固定', '散热': '双风扇 + 单热管', '内存': 'LPDDR5-6400 板载' },
   motherboard: { '尺寸': '298 × 106 mm(C 级)', '裸板厚': '1.0 mm · 8 层(推算)', 'CPU 封装': 'FCBGA1744 焊接', '接口': 'TB4 ×2 / USB-A ×2 / HDMI 2.0b' },
   cpu: { '核心': '2P + 8E', '线程': '12', '最高频率': '5.0 GHz', '封装': 'FCBGA1744(焊接)' },

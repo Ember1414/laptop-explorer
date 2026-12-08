@@ -7,7 +7,7 @@
  * ============================================================ */
 window.LX = window.LX || {};
 LX.assemblyGraph = {
-  device: 'ThinkPad X1 Carbon Gen 11 (21HM)',
+  device: 'Ember 14 (EM1401) · 参考 X1 Carbon Gen 11 (21HM)',
   // 与 models/interior 的 teardown 句柄一一对应,顺序即维修顺序
   order: ['cover', 'battery', 'cooling', 'ssd'],
   steps: {

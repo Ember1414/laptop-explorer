@@ -1,10 +1,11 @@
 /* ============================================================
  * data/deviceProfile.js — 设备尺寸与装配骨架(F0/F1 单一数据源)
  *
- * 锁定机型:Lenovo ThinkPad X1 Carbon Gen 11 (Machine Type 21HM)
+ * 参考机型:Lenovo ThinkPad X1 Carbon Gen 11 (Machine Type 21HM)
  *   身份与未锁定项:docs/round3/reference/DEVICE_LOCK.md
  *   资料与缺口:docs/round3/reference/SOURCES_AND_GAPS.md
- * 本站为学习用复刻,机型字样用于对照实物,不表示官方授权。
+ * 站内品牌为虚构 Ember 14(EM1401):尺寸、结构与配置参考上述机型,
+ * 机身丝印与标签不使用真实厂商商标;学习用复刻,不表示官方授权。
  *
  * 坐标约定(整机坐标系,1 场景单位 = 100 mm):
  *   x: 左右(右为正)  z: 前后(前为正)  y: 向上
@@ -18,7 +19,7 @@ LX.profile = (function () {
 
   /* ---------- 身份(只放已核对项;未锁定项不写值) ---------- */
   const identity = {
-    brand: 'ThinkPad',
+    brand: 'Ember',
     family: 'X1 Carbon Gen 11',
     machineType: '21HM',
     mtm: null,                 // 未取得:见 DEVICE_LOCK §2
@@ -140,7 +141,7 @@ LX.profile = (function () {
 
   return {
     unitMm: 100,
-    deviceName: 'ThinkPad X1 Carbon Gen 11 (21HM) · 学习用复刻',
+    deviceName: 'Ember 14 (EM1401) · 参考 X1 Carbon Gen 11 · 学习用复刻',
     identity, body, lid, screen, kb, trackpoint, touchpad, ports, portY, interior, finishes,
     mm: u,
   };

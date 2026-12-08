@@ -434,9 +434,10 @@ LX.models.laptop.buildScreenLid = function () {
   barrels.name = 'hinge'; // 转轴子节点入口
   barrels.position.set(0, -0.024, gapZ);
 
-  /* A 面 ThinkPad 标识:斜置字样 + 红色 i 点。
+  /* A 面 Ember 标识:斜置字样 + 红色品牌点。
    * 位置按拆解/产品照(C 级):靠铰链一侧的角落,斜向 30°。
-   * 用自发光极低的灰色贴花,不做金属圆牌。 */
+   * 用自发光极低的灰色贴花,不做金属圆牌。
+   * 站内品牌为虚构 Ember 14(EM1401),不使用真实厂商商标。 */
   const aCv = document.createElement('canvas');
   aCv.width = 512; aCv.height = 160;
   const ag = aCv.getContext('2d');
@@ -448,16 +449,16 @@ LX.models.laptop.buildScreenLid = function () {
   ag.textBaseline = 'middle';
   ag.font = '600 62px "Segoe UI", "Helvetica Neue", sans-serif';
   ag.fillStyle = 'rgba(176,182,190,0.92)';
-  ag.fillText('ThinkPad', 12, 0);
-  // 红色 i 点(字母 i 的上方点单独绘制成品牌红)
+  ag.fillText('Ember', 0, 0);
+  // 品牌红点(位于字样右上方,旧版是字母 i 的点)
   ag.fillStyle = '#d0021b';
   ag.beginPath();
-  ag.arc(72, -26, 8.5, 0, 7);
+  ag.arc(102, -2, 7.5, 0, 7);
   ag.fill();
-  // 版权小字(细小,近景才可见)
+  // 型号小字(细小,近景才可见)
   ag.font = '500 17px "Segoe UI", sans-serif';
   ag.fillStyle = 'rgba(150,156,164,0.75)';
-  ag.fillText('X1 Carbon', 18, 40);
+  ag.fillText('EM1401', 12, 40);
   ag.restore();
   const aTex = new THREE.CanvasTexture(aCv);
   aTex.encoding = THREE.sRGBEncoding;
@@ -1016,10 +1017,10 @@ LX.models.laptop.build = function () {
   rg.fillStyle = '#d8dce2'; rg.fillRect(0, 0, 512, 128);
   rg.fillStyle = '#2b2f36';
   rg.font = 'bold 24px monospace';
-  rg.fillText('ThinkPad X1 Carbon Gen 11 · 21HM', 16, 36);
+  rg.fillText('Ember 14 · EM1401', 16, 36);
   rg.font = '18px monospace';
   rg.fillText('57 Wh · 20 V ⎓ 3.25 A (65 W USB-C)', 16, 68);
-  rg.fillText('学习用三维复刻模型 · 非官方资料', 16, 98);
+  rg.fillText('学习用复刻模型 · 参考 X1 Carbon Gen 11', 16, 98);
   const regTex = new THREE.CanvasTexture(regCv);
   regTex.encoding = THREE.sRGBEncoding;
   const regSticker = new THREE.Mesh(new THREE.PlaneGeometry(0.6, 0.15),

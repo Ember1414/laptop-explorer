@@ -13,7 +13,7 @@
 - 参考机型选定并登记：**Lenovo ThinkPad X1 Carbon Gen 11 (21HM) 基础配置**。
   - `docs/reference-device.md`（尺寸表、配置单一来源、缺口清单）
   - `docs/reference-sources.md`（来源与置信度；PSREF 官方规格 + Notebookcheck/LaptopMedia 拆解）
-- ~~品牌：保留虚构 "Ember 14"（EM1401），不复制 ThinkPad 商标/指点杆。~~ **已废弃（第三轮 R3-01）**：现按锁定机型复刻——机身与丝印使用 ThinkPad X1 Carbon Gen 11（21HM）字样作对照，键盘含 TrackPoint 红点与三键。本站为学习用复刻、非官方授权，见 [README](../README.md)。
+- 品牌：虚构 "Ember 14"（EM1401）。2026-12-08 起机身字标、底盖标签、任务栏与系统信息统一为 Ember；尺寸/配置以 X1 Carbon Gen 11 为参考，不使用真实厂商商标。
 - 基线截图（修改前）：`docs/baseline/baseline-laptop-45deg.png`、`baseline-interior.png`。
 - 站内规格文案已按参考机型同步（60Hz IPS、57Wh、双风扇单热管、315.6×222.5×15.36、i7-1355U、LPDDR5-6400、110×65 触控板、1.5mm 键程）。
 
@@ -226,7 +226,7 @@
 
 ### F2 收尾三件
 - 后墙排风格栅收窄到风道出口带（x ±0.90..1.15，8 槽），风道延长至后墙内面；底盖补风扇下方第二组进风槽位。
-- A 面删除与蚀刻字标重叠的金属圆牌，只保留蚀刻字标（第三轮起为 "ThinkPad" 字标 + 红点 + 小字 "X1 Carbon"；早期 "Ember" 字标已废弃）。
+- A 面删除与蚀刻字标重叠的金属圆牌，只保留蚀刻字标（现为 "Ember" + 红色品牌点 + 小字 EM1401；第三轮曾短暂改为机型字样，已恢复）。
 - 键盘宽键图例亮度差修复（字符片补 grain roughnessMap），中性环境复验亮度一致。
 
 ### 白色污染根因修复（重要教训）

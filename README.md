@@ -1,6 +1,6 @@
 # Laptop Explorer
 
-浏览器里的 3D 笔记本拆解教学。以 Lenovo ThinkPad X1 Carbon Gen 11(21HM)为参考机型,从整机一路点进主板、CPU、流水线、ALU,直到晶体管与电子管——**57 个节点、最深 8 层**,大多数节点都带可操作的原理动画。
+浏览器里的 3D 笔记本拆解教学。站内品牌为虚构的 **Ember 14(EM1401)**,尺寸、结构与配置参考 Lenovo ThinkPad X1 Carbon Gen 11(21HM);从整机一路点进主板、CPU、流水线、ALU,直到晶体管与电子管——**57 个节点、最深 8 层**,大多数节点都带可操作的原理动画。
 
 在线预览:<https://laptop-explorer.pages.dev>
 
@@ -180,6 +180,6 @@ npx wrangler pages deploy dist --project-name laptop-explorer
 
 ## 说明
 
-- 本站是**学习用三维复刻**,机型字样仅用于对照实物,不代表官方授权或隶属关系。
+- 站内品牌为虚构 **Ember 14(EM1401)**:机身丝印、底盖标签、系统信息统一使用 Ember,不使用真实厂商商标;尺寸与配置参考 ThinkPad X1 Carbon Gen 11(21HM),不代表官方授权或隶属关系。
 - 尺寸与规格尽量取官方数据;未取得的项(整机 MTM、主板料号、Wi-Fi 型号等)在 `data/deviceProfile.js` 与 `docs/round3/reference/` 中显式标注为照片推算或工程估算,不写成确定值。
 - 需要支持 WebGL 的现代浏览器;移动端会自动降低画质上限。
