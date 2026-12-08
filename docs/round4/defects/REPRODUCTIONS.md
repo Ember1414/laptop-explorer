@@ -4,7 +4,7 @@
 输入方式:`tools/r4-repro.cjs` 用真实导航/射线/teardown 控件驱动;旧报告只作定位,旧"通过"均已在本轮重跑。
 
 原始数据:`docs/round4/qa/repro/repro.json`(改动前)、`docs/round4/qa/repro2/repro.json`(新增部件后复跑)。
-截图:`docs/round4/qa/repro/r0-interior-open.png`、`r0-final.png`。
+截图（本地存档，未入库）：`docs/round4/qa/repro/r0-interior-open.png`、`r0-final.png`。
 
 ## 六类问题复现结果(改动前基线)
 

@@ -1,6 +1,8 @@
 # 实施状态（IMPLEMENTATION_STATUS）
 
 > 中断后从此文件继续。更新于 2026-11-07（第八轮：M1 统一设备状态实施完成；此前为 2026-10-25 第七轮 F6 主板合批）。
+> 定位：本文是**按轮次追加的实施日志**。当前能力清单与对外说明以 [README](../README.md) 为准；两者冲突时以 README 与代码为准。
+> 截图证据：`docs/samples`、`docs/baseline` 下的图因体积不入库（`.gitignore` 排除图片），文中路径仅作本地存档记录；需要复现时用 `tools/capture.cjs` 现场生成。
 > 服务: `python serve.py 8201`（无缓存）；测试页: `http://127.0.0.1:8201/?n=laptop`（`?env=neutral` 中性检查环境）。
 > 拆装流程入口: 进入"主机内部"节点 → 右上角"拆装流程"面板（⏭ 拆下一步 / ⏮ 上一步 / ↺ 复原）。
 
@@ -11,7 +13,7 @@
 - 参考机型选定并登记：**Lenovo ThinkPad X1 Carbon Gen 11 (21HM) 基础配置**。
   - `docs/reference-device.md`（尺寸表、配置单一来源、缺口清单）
   - `docs/reference-sources.md`（来源与置信度；PSREF 官方规格 + Notebookcheck/LaptopMedia 拆解）
-- 品牌：保留虚构 "Ember 14"（EM1401），不复制 ThinkPad 商标/指点杆。
+- ~~品牌：保留虚构 "Ember 14"（EM1401），不复制 ThinkPad 商标/指点杆。~~ **已废弃（第三轮 R3-01）**：现按锁定机型复刻——机身与丝印使用 ThinkPad X1 Carbon Gen 11（21HM）字样作对照，键盘含 TrackPoint 红点与三键。本站为学习用复刻、非官方授权，见 [README](../README.md)。
 - 基线截图（修改前）：`docs/baseline/baseline-laptop-45deg.png`、`baseline-interior.png`。
 - 站内规格文案已按参考机型同步（60Hz IPS、57Wh、双风扇单热管、315.6×222.5×15.36、i7-1355U、LPDDR5-6400、110×65 触控板、1.5mm 键程）。
 
@@ -224,7 +226,7 @@
 
 ### F2 收尾三件
 - 后墙排风格栅收窄到风道出口带（x ±0.90..1.15，8 槽），风道延长至后墙内面；底盖补风扇下方第二组进风槽位。
-- A 面删除与蚀刻字标重叠的金属圆牌，只留右下角 "Ember" 字标。
+- A 面删除与蚀刻字标重叠的金属圆牌，只保留蚀刻字标（第三轮起为 "ThinkPad" 字标 + 红点 + 小字 "X1 Carbon"；早期 "Ember" 字标已废弃）。
 - 键盘宽键图例亮度差修复（字符片补 grain roughnessMap），中性环境复验亮度一致。
 
 ### 白色污染根因修复（重要教训）
