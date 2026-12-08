@@ -1,0 +1,32 @@
+{
+ "total": 1,
+ "pass": 1,
+ "fail": [],
+ "pageErrors": [],
+ "results": [
+  {
+   "id": "U26",
+   "title": "长时运行:24 次节点循环后的资源计数/错误",
+   "ok": true,
+   "note": "",
+   "ms": 83402,
+   "detail": {
+    "first": {
+     "geo": 174,
+     "tex": 31,
+     "prog": 31,
+     "errs": 0
+    },
+    "last": {
+     "geo": 10,
+     "tex": 25,
+     "prog": 25,
+     "errs": 0
+    },
+    "maxGeo": 393,
+    "maxTex": 37
+   },
+   "newErrs": 0
+  }
+ ]
+}

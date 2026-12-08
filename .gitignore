@@ -1,0 +1,16 @@
+# 构建产物 / 本地工具依赖 / 部署缓存
+dist/
+tools/node_modules/
+tools/package-lock.json
+.wrangler/
+node_modules/
+
+# 临时截图与探针输出
+.*.png
+tools/actions-*.json
+
+# 验收/基线截图体积过大,不入库(docs 下的 md/json/csv 文档仍正常提交)
+*.png
+*.jpg
+*.jpeg
+*.webp

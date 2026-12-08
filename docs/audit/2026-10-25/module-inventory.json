@@ -1,0 +1,461 @@
+{
+  "nodes": [
+    {
+      "id": "laptop",
+      "label": "笔记本电脑",
+      "parent": null,
+      "children": [
+        "charger",
+        "keyboard",
+        "touchpad",
+        "camera",
+        "screen",
+        "mouse",
+        "hinge",
+        "interior"
+      ],
+      "hasSpecs": true,
+      "views": [
+        "hero",
+        "front",
+        "ports",
+        "keyboard",
+        "bottom",
+        "top"
+      ],
+      "model": "() => LX.models.laptop.build()",
+      "panels": []
+    },
+    {
+      "id": "charger",
+      "label": "电源适配器",
+      "parent": "laptop",
+      "children": [],
+      "hasSpecs": true,
+      "views": [],
+      "model": "() => LX.models.charger.buildDetail()",
+      "panels": [
+        "charger-panel"
+      ]
+    },
+    {
+      "id": "keyboard",
+      "label": "键盘",
+      "parent": "laptop",
+      "children": [
+        "keyswitch"
+      ],
+      "hasSpecs": true,
+      "views": [],
+      "model": "() => LX.models.keyboard.buildKeyboardNode()",
+      "panels": []
+    },
+    {
+      "id": "keyswitch",
+      "label": "单个按键",
+      "parent": "keyboard",
+      "children": [],
+      "hasSpecs": true,
+      "views": [],
+      "model": "() => LX.models.keyboard.keySwitchNode()",
+      "panels": [
+        "keyswitch-panel"
+      ]
+    },
+    {
+      "id": "touchpad",
+      "label": "触控板",
+      "parent": "laptop",
+      "children": [],
+      "hasSpecs": true,
+      "views": [],
+      "model": "() => LX.models.touchpad.build()",
+      "panels": [
+        "touchpad-panel"
+      ]
+    },
+    {
+      "id": "camera",
+      "label": "摄像头模组",
+      "parent": "laptop",
+      "children": [],
+      "hasSpecs": true,
+      "views": [],
+      "model": "model() { const g = LX.models.camera.build(); g.scale.setScalar(1.6); return g; }",
+      "panels": [
+        "camera-panel"
+      ]
+    },
+    {
+      "id": "screen",
+      "label": "显示屏(工作原理)",
+      "parent": "laptop",
+      "children": [],
+      "hasSpecs": true,
+      "views": [],
+      "model": "() => LX.models.display.build()",
+      "panels": []
+    },
+    {
+      "id": "mouse",
+      "label": "鼠标(光学定位原理)",
+      "parent": "laptop",
+      "children": [],
+      "hasSpecs": true,
+      "views": [],
+      "model": "model() { const g = LX.models.mouse.buildDetail(); g.scale.setScalar(1.4); return g; }",
+      "panels": []
+    },
+    {
+      "id": "hinge",
+      "label": "转轴(悬停结构)",
+      "parent": "laptop",
+      "children": [],
+      "hasSpecs": true,
+      "views": [],
+      "model": "() => LX.models.hinge.buildDetail()",
+      "panels": []
+    },
+    {
+      "id": "interior",
+      "label": "主机内部",
+      "parent": "laptop",
+      "children": [
+        "motherboard",
+        "battery",
+        "cooling",
+        "speaker",
+        "m2",
+        "memory"
+      ],
+      "hasSpecs": true,
+      "views": [
+        "top",
+        "mbmacro",
+        "ports"
+      ],
+      "model": "function buildInteriorModel() {\n  const P = LX.profile;\n  const M = LX.materials;\n  const g = new THREE.Group();\n\n  // 底部框架(底盖已按官方流程取走:5 颗防丢螺丝 + 后缘卡扣)\n  const floor = LX.geo.rbox(3.12, 0.024, 2.20, M.",
+      "panels": [
+        "teardown-panel"
+      ]
+    },
+    {
+      "id": "motherboard",
+      "label": "主板",
+      "parent": "interior",
+      "children": [
+        "vrm",
+        "gpu",
+        "rom",
+        "chipset",
+        "wifi",
+        "codec",
+        "cpu"
+      ],
+      "hasSpecs": true,
+      "views": [],
+      "model": "() => {\n            const g = LX.models.motherboard.build();\n            if (!window.__noBatch &&\n                !new URLSearchParams(location.search).get('nobatch')) LX.instanced.batchStatic(g);\n   ",
+      "panels": []
+    },
+    {
+      "id": "vrm",
+      "label": "VRM 供电模块",
+      "parent": "motherboard",
+      "children": [],
+      "hasSpecs": true,
+      "views": [],
+      "model": "() => LX.models.vrm.buildDetail()",
+      "panels": []
+    },
+    {
+      "id": "gpu",
+      "label": "GPU(显卡芯片)",
+      "parent": "motherboard",
+      "children": [
+        "raster",
+        "display"
+      ],
+      "hasSpecs": true,
+      "views": [],
+      "model": "() => LX.models.gpu.buildNode()",
+      "panels": []
+    },
+    {
+      "id": "raster",
+      "label": "光栅化管线",
+      "parent": "gpu",
+      "children": [],
+      "hasSpecs": false,
+      "views": [],
+      "model": "() => LX.models.raster.build()",
+      "panels": []
+    },
+    {
+      "id": "display",
+      "label": "显示屏面板",
+      "parent": "gpu",
+      "children": [],
+      "hasSpecs": true,
+      "views": [],
+      "model": "() => LX.models.display.build()",
+      "panels": [
+        "display-panel"
+      ]
+    },
+    {
+      "id": "rom",
+      "label": "BIOS 芯片(ROM)",
+      "parent": "motherboard",
+      "children": [],
+      "hasSpecs": true,
+      "views": [],
+      "model": "() => LX.models.rom.post()",
+      "panels": []
+    },
+    {
+      "id": "chipset",
+      "label": "芯片组(PCH)",
+      "parent": "motherboard",
+      "children": [],
+      "hasSpecs": true,
+      "views": [],
+      "model": "() => LX.models.chipset.build()",
+      "panels": []
+    },
+    {
+      "id": "wifi",
+      "label": "无线网卡",
+      "parent": "motherboard",
+      "children": [],
+      "hasSpecs": true,
+      "views": [],
+      "model": "() => LX.models.wifi.build()",
+      "panels": []
+    },
+    {
+      "id": "codec",
+      "label": "音频编解码芯片",
+      "parent": "motherboard",
+      "children": [],
+      "hasSpecs": true,
+      "views": [],
+      "model": "() => LX.models.audioCodec.build()",
+      "panels": [
+        "codec-panel"
+      ]
+    },
+    {
+      "id": "cpu",
+      "label": "CPU(处理器)",
+      "parent": "motherboard",
+      "children": [
+        "pipeline"
+      ],
+      "hasSpecs": true,
+      "views": [],
+      "model": "() => LX.models.cpu.package()",
+      "panels": []
+    },
+    {
+      "id": "pipeline",
+      "label": "流水线(芯片内部)",
+      "parent": "cpu",
+      "children": [
+        "alu",
+        "registers",
+        "cache"
+      ],
+      "hasSpecs": true,
+      "views": [],
+      "model": "() => LX.models.pipeline.build()",
+      "panels": [
+        "asm-panel"
+      ]
+    },
+    {
+      "id": "alu",
+      "label": "ALU(全加器)",
+      "parent": "pipeline",
+      "children": [
+        "transistor"
+      ],
+      "hasSpecs": true,
+      "views": [],
+      "model": "() => LX.models.alu.build()",
+      "panels": [
+        "alu-panel"
+      ]
+    },
+    {
+      "id": "transistor",
+      "label": "晶体管(PN 结)",
+      "parent": "alu",
+      "children": [
+        "vacuumtube"
+      ],
+      "hasSpecs": true,
+      "views": [],
+      "model": "() => LX.models.transistor.build()",
+      "panels": [
+        "transistor-panel"
+      ]
+    },
+    {
+      "id": "vacuumtube",
+      "label": "电子管(对照)",
+      "parent": "transistor",
+      "children": [],
+      "hasSpecs": true,
+      "views": [],
+      "model": "() => LX.models.vacuumTube.build()",
+      "panels": [
+        "tube-panel"
+      ]
+    },
+    {
+      "id": "registers",
+      "label": "寄存器组",
+      "parent": "pipeline",
+      "children": [],
+      "hasSpecs": true,
+      "views": [],
+      "model": "() => LX.models.registers.build()",
+      "panels": []
+    },
+    {
+      "id": "cache",
+      "label": "缓存(命中/未命中)",
+      "parent": "pipeline",
+      "children": [],
+      "hasSpecs": true,
+      "views": [],
+      "model": "() => LX.models.cache.build()",
+      "panels": [
+        "cache-panel"
+      ]
+    },
+    {
+      "id": "battery",
+      "label": "电池",
+      "parent": "interior",
+      "children": [
+        "batterycore"
+      ],
+      "hasSpecs": true,
+      "views": [],
+      "model": "() => LX.models.battery.package()",
+      "panels": []
+    },
+    {
+      "id": "batterycore",
+      "label": "卷芯内部(jelly roll)",
+      "parent": "battery",
+      "children": [],
+      "hasSpecs": true,
+      "views": [],
+      "model": "() => LX.models.battery.buildCore()",
+      "panels": [
+        "battery-panel"
+      ]
+    },
+    {
+      "id": "cooling",
+      "label": "风扇与热管",
+      "parent": "interior",
+      "children": [],
+      "hasSpecs": true,
+      "views": [],
+      "model": "() => LX.models.cooling.build()",
+      "panels": [
+        "cooling-panel"
+      ]
+    },
+    {
+      "id": "speaker",
+      "label": "扬声器",
+      "parent": "interior",
+      "children": [
+        "speakerdetail"
+      ],
+      "hasSpecs": true,
+      "views": [],
+      "model": "model() { const g = LX.models.speaker.build(); g.scale.setScalar(1.7); return g; }",
+      "panels": []
+    },
+    {
+      "id": "speakerdetail",
+      "label": "扬声器单元(音圈与振膜)",
+      "parent": "speaker",
+      "children": [],
+      "hasSpecs": false,
+      "views": [],
+      "model": "model() { const g = LX.models.speaker.buildDetail(); g.scale.setScalar(1.5); return g; }",
+      "panels": [
+        "speaker-panel"
+      ]
+    },
+    {
+      "id": "m2",
+      "label": "M.2 固态硬盘",
+      "parent": "interior",
+      "children": [
+        "nand"
+      ],
+      "hasSpecs": true,
+      "views": [],
+      "model": "() => LX.models.ssd.build()",
+      "panels": []
+    },
+    {
+      "id": "nand",
+      "label": "NAND 颗粒(页与块)",
+      "parent": "m2",
+      "children": [],
+      "hasSpecs": true,
+      "views": [],
+      "model": "() => LX.models.ssd.buildNand()",
+      "panels": [
+        "nand-panel"
+      ]
+    },
+    {
+      "id": "memory",
+      "label": "板载内存(LPDDR)",
+      "parent": "interior",
+      "children": [
+        "ramarray"
+      ],
+      "hasSpecs": true,
+      "views": [],
+      "model": "() => LX.models.ram.package()",
+      "panels": []
+    },
+    {
+      "id": "ramarray",
+      "label": "存储单元阵列",
+      "parent": "memory",
+      "children": [
+        "cell"
+      ],
+      "hasSpecs": false,
+      "views": [],
+      "model": "() => LX.models.ram.array()",
+      "panels": [
+        "ramarray-panel"
+      ]
+    },
+    {
+      "id": "cell",
+      "label": "存储单元(1T1C)",
+      "parent": "ramarray",
+      "children": [],
+      "hasSpecs": false,
+      "views": [],
+      "model": "() => LX.models.ram.cell()",
+      "panels": [
+        "cell-panel"
+      ]
+    }
+  ],
+  "unmatchedPanels": []
+}

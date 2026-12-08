@@ -1,0 +1,57 @@
+{
+ "total": 4,
+ "pass": 4,
+ "fail": [],
+ "pageErrors": [],
+ "results": [
+  {
+   "id": "U19a",
+   "title": "cell 放电 / 充电 / 刷新",
+   "ok": true,
+   "note": "",
+   "ms": 28378,
+   "detail": {
+    "dis": "电荷 4% · 存储值 0 ⚠ 电荷不足,需要刷新!",
+    "chg": "电荷 98% · 存储值 1",
+    "ref": "电荷 93% · 存储值 1"
+   },
+   "newErrs": 0
+  },
+  {
+   "id": "U19b",
+   "title": "display 60Hz / 120Hz 切换",
+   "ok": true,
+   "note": "",
+   "ms": 12845,
+   "detail": {
+    "l120": "120 Hz",
+    "l60": "60 Hz"
+   },
+   "newErrs": 0
+  },
+  {
+   "id": "U19c",
+   "title": "keyswitch 按下 / 松开(面板按钮 → 穹顶压扁/回弹)",
+   "ok": true,
+   "note": "",
+   "ms": 12763,
+   "detail": {
+    "press": "按下 — 穹顶压扁到底,两层薄膜触点导通(电弧 = 信号发出)",
+    "release": "回弹中 — 剪式支架复位,触点即将断开"
+   },
+   "newErrs": 0
+  },
+  {
+   "id": "U19d",
+   "title": "batterycore 充电 / 放电",
+   "ok": true,
+   "note": "",
+   "ms": 19649,
+   "detail": {
+    "charge": "充电中:锂离子从正极穿过隔膜迁移到负极(石墨层)· 电量 79%",
+    "discharge": "放电中:锂离子从负极脱嵌,返回正极——电流对外做功 · 电量 79%"
+   },
+   "newErrs": 0
+  }
+ ]
+}

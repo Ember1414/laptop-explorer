@@ -22,21 +22,43 @@ function wLabel(text, color) {
   return sp;
 }
 
-// 板载小卡(供主板挂载为 'wifi' 入口)
+// 板载无线模块(F3:参考机型 CNVi 焊接形态——BGA 封装直接焊在主板上,
+// 无金手指/固定柱;旁边留空置的 M.2 2242 WWAN 位)
 LX.models.wifi.buildCard = function () {
   const g = new THREE.Group();
-  const card = LX.geo.rbox(0.62, 0.03, 0.28, MW.pcb(), 0.008, 1);
-  card.position.set(-0.7, 0.05, 0.45);
-  g.add(card);
-  const ctrl = LX.geo.rbox(0.16, 0.024, 0.16, MW.chip(), 0.004, 1);
-  ctrl.position.set(-0.82, 0.075, 0.45);
-  g.add(ctrl);
-  const fingers = LX.geo.rbox(0.05, 0.018, 0.2, MW.mat(0xc9a227, { metalness: 0.95, roughness: 0.2 }), 0, 1);
-  fingers.position.set(-0.36, 0.048, 0.45);
-  g.add(fingers);
-  const standoff = LX.geo.cyl(0.016, 0.026, MW.mat(0x8a8f98, { metalness: 0.8, roughness: 0.3 }), 12);
-  standoff.position.set(-0.98, 0.055, 0.45);
-  g.add(standoff);
+  const baseY = 0.055;
+  // 主控封装(焊接,BGA 无引脚可见)
+  const pkg = LX.geo.rbox(0.20, 0.022, 0.16, MW.chip(), 0.004, 1);
+  pkg.position.set(-0.7, baseY + 0.011, 0.45);
+  // 激光印字
+  const mk = document.createElement('canvas');
+  mk.width = 128; mk.height = 64;
+  const mg = mk.getContext('2d');
+  mg.fillStyle = '#171a20'; mg.fillRect(0, 0, 128, 64);
+  mg.fillStyle = '#9fb0c8';
+  mg.font = 'bold 15px monospace'; mg.textAlign = 'center';
+  mg.fillText('LX-WiFi', 64, 26);
+  mg.font = '11px monospace';
+  mg.fillText('6E 160MHz', 64, 46);
+  const mkTex = new THREE.CanvasTexture(mk);
+  mkTex.encoding = THREE.sRGBEncoding;
+  const mark = new THREE.Mesh(new THREE.PlaneGeometry(0.17, 0.085),
+    new THREE.MeshStandardMaterial({ map: mkTex, roughness: 0.55, metalness: 0.05 }));
+  mark.rotation.x = -Math.PI / 2;
+  mark.position.set(-0.7, baseY + 0.0235, 0.45);
+  g.add(pkg, mark);
+  // IPEX 同轴天线座 ×2(馈线插在这里)
+  for (const ix of [-0.82, -0.58]) {
+    const ipex = LX.geo.cyl(0.014, 0.012, MW.mat(0xc9a227, { metalness: 0.95, roughness: 0.25 }), 12);
+    ipex.position.set(ix, baseY + 0.006, 0.45);
+    g.add(ipex);
+  }
+  // 旁边空置的 M.2 2242 WWAN 位(插座 + 固定柱,无卡)
+  const wwanConn = LX.geo.rbox(0.05, 0.014, 0.22, MW.mat(0x1a1e26, { roughness: 0.7, metalness: 0.1 }), 0.003, 1);
+  wwanConn.position.set(-0.3, baseY + 0.007, 0.45);
+  const wwanStandoff = LX.geo.cyl(0.014, 0.014, MW.mat(0x8a8f98, { metalness: 0.85, roughness: 0.3 }), 10);
+  wwanStandoff.position.set(0.12, baseY + 0.007, 0.45);
+  g.add(wwanConn, wwanStandoff);
   return g;
 };
 
@@ -45,9 +67,9 @@ LX.models.wifi.build = function () {
 
   g.add(LX.models.wifi.buildCard());
 
-  // 天线馈线(细线,从卡连向右上的屏幕边框天线)
+  // 天线馈线(细线,从 IPEX 座连向右上的屏幕边框天线)
   const feedMat = new THREE.MeshBasicMaterial({ color: 0x9aa8b8 });
-  const feedPts = [[-0.68, 0.06, 0.45], [-0.5, 0.06, 0.62], [-0.1, 0.06, 0.8], [0.5, 0.35, 0.85], [1.1, 0.9, 0.8]];
+  const feedPts = [[-0.58, 0.065, 0.45], [-0.5, 0.06, 0.62], [-0.1, 0.06, 0.8], [0.5, 0.35, 0.85], [1.1, 0.9, 0.8]];
   for (let i = 0; i < feedPts.length - 1; i++) {
     const a = new THREE.Vector3(...feedPts[i]), b = new THREE.Vector3(...feedPts[i + 1]);
     const len = a.distanceTo(b);

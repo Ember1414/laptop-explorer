@@ -1,10 +1,11 @@
 /* ============================================================
- * models/semiconductors/transistor.js — PN 结与双极性晶体管原理
- * P 区(空穴,红色发光环)/ N 区(电子,蓝色发光小球)/
- * 耗尽层(半透明色带,宽度随外加电压变化):
- *   正偏(V>0):耗尽层变窄,电子与空穴相向扩散,相遇即复合(闪光消失)
- *   反偏(V<0):耗尽层变宽,载流子被"拉回"各自区域,几乎无复合
- * UI:data-node="transistor"(电压滑块 -5V..+0.8V + 自动演示)
+ * models/semiconductors/transistor.js — 晶体管:MOSFET 主体 + PN 结基础对照
+ * E07 修正:现代 CPU 的开关器件是 MOSFET(栅控沟道),PN 结只是它的
+ * 物理基础之一。本节点三段式:
+ *   [PN 结](基础对照,原模型保留)→ [MOSFET 剖面](栅压开关沟道)
+ *   → [CMOS 反相器](PMOS+NMOS 互补输出)。
+ * 工艺节点(Intel 7 等)是命名规则,不直接当作结构尺寸展示。
+ * UI:data-node="transistor"(MOS 栅压滑块 + CMOS 输入切换 + PN 电压滑块)
  * ============================================================ */
 window.LX = window.LX || {};
 LX.models = LX.models || {};
@@ -27,13 +28,9 @@ function tLabel(text, color, scale) {
   return sp;
 }
 
-LX.models.transistor.build = function () {
+/* ---------- 第一段:PN 结(基础对照,原几何原样保留) ---------- */
+LX.models.transistor.buildPN = function () {
   const g = new THREE.Group();
-
-  // 基板(加深,给角落的电子管对照展台留位)
-  const sub = LX.geo.rbox(2.4, 0.06, 1.5, MTR.pcb(), 0.014, 2);
-  sub.position.y = 0.03;
-  g.add(sub);
 
   // P 区 / N 区(半透明掺杂半导体)
   const pBlock = LX.geo.rbox(0.95, 0.5, 0.95,
@@ -204,6 +201,206 @@ LX.models.transistor.build = function () {
     setV(v) { V = Math.min(Math.max(v, -5), 0.8); auto = false; autoT = 0; },
     resumeAuto() { auto = true; },
     get V() { return V; },
+  };
+  return g;
+};
+
+/* ---------- 第二段:MOSFET 剖面(栅控沟道,现代 CPU 的开关器件) ----------
+ * P 衬底 + 两块 N+ 源/漏 + 栅氧化层 + 多晶硅栅。
+ * Vg > Vth(≈0.4V,模拟值):衬底表面反型出电子沟道 → S→D 导通;
+ * Vg < Vth:无沟道,源漏之间仅剩反向 PN 结,截止。 */
+LX.models.transistor.buildMOS = function () {
+  const g = new THREE.Group();
+  const VTH = 0.4;
+
+  const pSub = LX.geo.rbox(1.35, 0.5, 0.95,
+    MTR.mat(0x5a6a8a, { metalness: 0.1, roughness: 0.5, transparent: true, opacity: 0.5 }), 0.01, 1);
+  pSub.position.y = 0.31;
+  const nWellMat = MTR.mat(0x3a7a5a, { metalness: 0.15, roughness: 0.45, transparent: true, opacity: 0.72 });
+  const src = LX.geo.rbox(0.34, 0.34, 0.92, nWellMat, 0.008, 1);
+  src.position.set(-0.48, 0.44, 0);
+  const drn = src.clone();
+  drn.position.x = 0.48;
+  g.add(pSub, src, drn);
+
+  // 栅氧(超薄黄条)+ 多晶硅栅
+  const ox = LX.geo.rbox(0.4, 0.018, 0.94,
+    MTR.mat(0xc8b060, { metalness: 0.2, roughness: 0.3 }), 0, 1);
+  ox.position.set(0, 0.585, 0);
+  const gate = LX.geo.rbox(0.46, 0.07, 0.98,
+    MTR.mat(0x6a7078, { metalness: 0.85, roughness: 0.28 }), 0.004, 1);
+  gate.position.set(0, 0.63, 0);
+  g.add(ox, gate);
+
+  // 沟道(反型层:Vg>Vth 时出现,亮度/不透明度随过驱动电压增强)
+  const chMat = new THREE.MeshStandardMaterial({
+    color: 0x9fdcff, emissive: 0x3fb8ff, emissiveIntensity: 0.2,
+    transparent: true, opacity: 0.12, roughness: 0.3, depthWrite: false,
+  });
+  const channel = LX.geo.rbox(0.36, 0.02, 0.9, chMat, 0, 1);
+  channel.position.set(0, 0.555, 0);
+  g.add(channel);
+
+  // 电极引出:S / G / D
+  const mkPad = (x, h) => LX.geo.rbox(0.1, h, 0.3, MTR.mat(0xc9a227, { metalness: 0.9, roughness: 0.3 }), 0.004, 1);
+  const sPad = mkPad(-0.55, 0.2); sPad.position.set(-0.55, 0.66, 0);
+  const dPad = mkPad(0.55, 0.2); dPad.position.set(0.55, 0.66, 0);
+  const gPad = mkPad(0, 0.12); gPad.position.set(0, 0.71, 0);
+  g.add(sPad, dPad, gPad);
+
+  // 标签
+  const lS = tLabel('源 S (N+)', '#9ad8b8', 0.52); lS.position.set(-0.52, 0.92, 0);
+  const lG = tLabel('栅 G', '#cfe0ee', 0.44); lG.position.set(0, 1.06, 0);
+  const lD = tLabel('漏 D (N+)', '#9ad8b8', 0.52); lD.position.set(0.52, 0.92, 0);
+  const lSub = tLabel('P 衬底', '#9ab0e0', 0.46); lSub.position.set(0, 0.1, 0.62);
+  g.add(lS, lG, lD, lSub);
+
+  // 沟道电子(S→D)
+  const NE = 12;
+  const eMat = new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0x4fa8ff, emissiveIntensity: 2.0, roughness: 0.3 });
+  const eMesh = new THREE.InstancedMesh(new THREE.SphereGeometry(0.022, 8, 8), eMat, NE);
+  eMesh.frustumCulled = false;
+  g.add(eMesh);
+  const rnd = LX.textures.random(77);
+  const es = [];
+  for (let i = 0; i < NE; i++) es.push({ x: -0.42 + i * (0.84 / NE), z: (rnd() - 0.5) * 0.66, ph: rnd() });
+  const d4 = new THREE.Object3D();
+
+  const st = { vg: 0, auto: true, autoT: 0 };
+
+  g.userData.tick = (dt, t) => {
+    if (st.auto) {
+      st.autoT += dt;
+      if (st.autoT > 5) { st.autoT = 0; st.vg = st.vg > VTH ? -1.5 : 1.2; }
+    }
+    const over = st.vg - VTH;
+    const ch = Math.min(Math.max(over / 0.5, 0), 1);
+    chMat.opacity = 0.1 + 0.72 * ch;
+    chMat.emissiveIntensity = 0.2 + 1.6 * ch;
+    for (let i = 0; i < NE; i++) {
+      const e = es[i];
+      if (ch > 0.02) {
+        e.x += (0.1 + ch * 0.55) * dt * (0.7 + 0.3 * Math.sin(t * 4 + e.ph * 6));
+        if (e.x > 0.45) e.x = -0.44;
+      }
+      d4.position.set(e.x, 0.555 + Math.sin(t * 3 + e.ph * 6) * 0.012, e.z);
+      d4.updateMatrix();
+      eMesh.setMatrixAt(i, d4.matrix);
+    }
+    eMesh.count = ch > 0.02 ? NE : 0; // 关断时电子隐藏
+    eMesh.instanceMatrix.needsUpdate = true;
+    const el = document.getElementById('mos-status');
+    if (el) {
+      const base = st.vg > VTH
+        ? `Vg=${st.vg.toFixed(1)}V > Vth≈0.4V:表面反型出电子沟道,源漏导通`
+        : `Vg=${st.vg.toFixed(1)}V < Vth≈0.4V:无沟道,源漏截止`;
+      el.textContent = g.userData.cmosText ? base + ' · ' + g.userData.cmosText : base;
+    }
+  };
+
+  g.userData.mosState = st;
+  g.userData.VTH = VTH;
+  return g;
+};
+
+/* ---------- 第三段:CMOS 反相器(PMOS + NMOS 互补) ----------
+ * 输入 1 → NMOS 导通拉低输出(0);输入 0 → PMOS 导通拉高输出(1)。
+ * 简化竖排示意:顶轨 VDD → PMOS → 输出节点(灯)→ NMOS → 底轨 GND。 */
+LX.models.transistor.buildCMOS = function () {
+  const g = new THREE.Group();
+  const mk = (w, h, d, mat, x, y, z) => { const m = LX.geo.rbox(w, h, d, mat, 0.004, 1); m.position.set(x, y, z); return m; };
+  const mP = MTR.mat(0x8a4a52, { metalness: 0.2, roughness: 0.5 });
+  const mN = MTR.mat(0x3a5a8a, { metalness: 0.2, roughness: 0.5 });
+  const mM = MTR.mat(0xc9a227, { metalness: 0.9, roughness: 0.3 });
+
+  g.add(mk(0.9, 0.03, 0.5, MTR.mat(0x8a2a2a, { roughness: 0.5 }), 0, 1.06, 0));  // VDD
+  g.add(mk(0.9, 0.03, 0.5, MTR.mat(0x20242a, { roughness: 0.6 }), 0, 0.06, 0)); // GND
+  // PMOS(上)/ NMOS(下):体 + 栅
+  g.add(mk(0.34, 0.3, 0.44, mP, 0, 0.82, 0));
+  g.add(mk(0.34, 0.3, 0.44, mN, 0, 0.34, 0));
+  g.add(mk(0.08, 0.34, 0.48, mM, 0, 0.965, 0));
+  g.add(mk(0.08, 0.34, 0.48, mM, 0, 0.475, 0));
+  // 输入轨(竖)连两栅;输出节点(竖)+ 灯
+  g.add(mk(0.05, 0.52, 0.12, mM, -0.42, 0.72, 0));
+  g.add(mk(0.3, 0.05, 0.12, mM, -0.27, 0.965, 0));
+  g.add(mk(0.3, 0.05, 0.12, mM, -0.27, 0.475, 0));
+  g.add(mk(0.05, 0.62, 0.12, mM, 0.32, 0.56, 0));
+  g.add(mk(0.3, 0.05, 0.12, mM, 0.17, 0.82, 0));
+  g.add(mk(0.3, 0.05, 0.12, mM, 0.17, 0.34, 0));
+  const lampMat = new THREE.MeshStandardMaterial({ color: 0x222831, emissive: 0x33ff88, emissiveIntensity: 0.15, roughness: 0.4 });
+  const lamp = new THREE.Mesh(new THREE.SphereGeometry(0.09, 14, 12), lampMat);
+  lamp.position.set(0.32, 0.56, 0.3);
+  g.add(lamp);
+  const lIn = tLabel('输入', '#cfe0ee', 0.42); lIn.position.set(-0.62, 1.2, 0);
+  const lOut = tLabel('输出', '#8fe3b8', 0.42); lOut.position.set(0.34, 1.2, 0);
+  const lP2 = tLabel('PMOS', '#ff9a9a', 0.4); lP2.position.set(0.55, 0.86, 0);
+  const lN2 = tLabel('NMOS', '#9ab8ff', 0.4); lN2.position.set(0.55, 0.3, 0);
+  g.add(lIn, lOut, lP2, lN2);
+
+  // 电流路径辉光(NMOS 通路 / PMOS 通路)
+  const pathN = mk(0.16, 0.5, 0.08, new THREE.MeshBasicMaterial({ color: 0x3fb8ff, transparent: true, opacity: 0, depthWrite: false }), 0, 0.32, 0.22);
+  const pathP = mk(0.16, 0.5, 0.08, new THREE.MeshBasicMaterial({ color: 0xff7a6a, transparent: true, opacity: 0, depthWrite: false }), 0, 0.86, 0.22);
+  g.add(pathN, pathP);
+
+  const st = { input: 1 };
+  g.userData.tick = (dt) => {
+    const target = st.input === 1 ? 0 : 1; // 反相输出
+    const e = 1 - Math.pow(0.0025, dt); // 平滑
+    lampMat.emissiveIntensity += (target * 2.2 - lampMat.emissiveIntensity) * e;
+    pathN.material.opacity += ((st.input === 1 ? 0.55 : 0) - pathN.material.opacity) * e;
+    pathP.material.opacity += ((st.input === 0 ? 0.55 : 0) - pathP.material.opacity) * e;
+  };
+  g.userData.cmosState = st;
+  return g;
+};
+
+/* ---------- 组合根:底板 + 三段 + 统一 API ---------- */
+LX.models.transistor.build = function () {
+  const g = new THREE.Group();
+
+  // 基板(三段式:PN 对照 | MOSFET | CMOS)
+  const sub = LX.geo.rbox(4.9, 0.06, 1.5, MTR.pcb(), 0.014, 2);
+  sub.position.y = 0.03;
+  g.add(sub);
+
+  const pn = LX.models.transistor.buildPN();
+  pn.position.x = -1.62;
+  const mos = LX.models.transistor.buildMOS();
+  mos.position.x = 0.55;
+  const cmos = LX.models.transistor.buildCMOS();
+  cmos.position.x = 2.35;
+  g.add(pn, mos, cmos);
+
+  const segL = tLabel('PN 结(基础对照)', '#ffe08a', 0.62); segL.position.set(-1.62, 1.32, 0);
+  const segM = tLabel('MOSFET(栅控开关)', '#9fdcff', 0.62); segM.position.set(0.55, 1.32, 0);
+  const segC = tLabel('CMOS 反相器', '#8fe3b8', 0.58); segC.position.set(2.35, 1.32, 0);
+  g.add(segL, segM, segC);
+
+  const mosVTH = mos.userData.VTH;
+  g.userData.tick = (dt, t) => {
+    pn.userData.tick(dt, t);
+    mos.userData.tick(dt, t);
+    cmos.userData.tick(dt);
+    const st = mos.userData.mosState;
+    const cs = cmos.userData.cmosState;
+    g.userData.cmosText = `CMOS:输入 ${cs.input} → 输出 ${cs.input === 1 ? 0 : 1}`;
+    void mosVTH; void st;
+  };
+
+  g.userData.api = {
+    // PN(原接口保留)
+    setV(v) { pn.userData.api.setV(v); },
+    resumeAuto() { pn.userData.api.resumeAuto(); },
+    get V() { return pn.userData.api.V; },
+    // MOS
+    setVg(v) { mos.userData.mosState.vg = v; mos.userData.mosState.auto = false; mos.userData.mosState.autoT = 0; },
+    resumeAutoMos() { mos.userData.mosState.auto = true; },
+    // CMOS
+    toggleCmos() {
+      const cs = cmos.userData.cmosState;
+      cs.input = cs.input === 1 ? 0 : 1;
+      return cs.input;
+    },
   };
   return g;
 };

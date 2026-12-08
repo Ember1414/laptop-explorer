@@ -16,10 +16,10 @@ const MTP = LX.materials;
 LX.models.touchpad.build = function (opts = {}) {
   const demo = opts.demo !== false;
   const g = new THREE.Group();
-  // 演示视图放大分解;装配视图玻璃精确匹配 C 壳开槽(1.05×0.53,留 5mm 发丝露边,
-  // 不再露出铝板法兰形成的"框"),组件抬高至玻璃面与 C 壳面齐平
-  const W = demo ? 1.5 : 1.04;
-  const D = demo ? 1.0 : 0.52;
+  // 演示视图放大分解;装配视图玻璃精确匹配 C 壳开槽(110×65,留 5mm 发丝露边),
+  // 组件抬高至玻璃面与 C 壳面齐平(F1 尺寸骨架:参考机型触控板 110×65)
+  const W = demo ? 1.5 : 1.09;
+  const D = demo ? 1.0 : 0.64;
   const plateW = W + (demo ? 0.16 : 0.05);
   const plateD = D + (demo ? 0.16 : 0.05);
 
@@ -28,49 +28,33 @@ LX.models.touchpad.build = function (opts = {}) {
   plate.position.y = 0.025;
   g.add(plate);
 
-  // 深色玻璃面板(真机触控板为高光玻璃;装配视图与开槽等大,边到边)
-  const glass = new THREE.Mesh(new THREE.BoxGeometry(demo ? W - 0.04 : W, 0.004, demo ? D - 0.04 : D),
-    new THREE.MeshPhysicalMaterial({
-      color: 0x11151b, roughness: 0.08, metalness: 0.1,
-      clearcoat: 1, clearcoatRoughness: 0.06,
-    }));
+  // 玻璃面板(设计升级:与 C 壳同色系的浅灰玻璃;真机亦有同色/深色两种工艺)
+  // B:玻璃四边 0.15mm 倒圆角 —— 直角边在任何光下都是死边,
+  // 倒角才会在边缘拉出一条 CNC 高光线
+  const glass = new THREE.Mesh(
+    new THREE.RoundedBoxGeometry(demo ? W - 0.04 : W, 0.004, demo ? D - 0.04 : D, 2, 0.0015),
+    MTP.touchGlass()); // 镜面玻璃,新机默认干净(基线〇.4)
   glass.position.y = 0.052;
   g.add(glass);
 
-  // FPC 排线尾部 + 连接端(装配视图隐藏在键盘托盘下,与真机一致)
+  // FPC 排线尾部 + 连接端(仅演示视图:装配视图里 FPC 整体藏在 C 壳之下,
+  // 键盘托盘与触控板槽之间的缝隙会把它露成一条金色突起 —— 用户反馈已修)
   const fpcMat = MTP.mat(0xc9a86a, { roughness: 0.5, metalness: 0.3 });
   const fpcY = demo ? 0.045 : 0.028;
-  const fpc = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([
-    new THREE.Vector3(0.1, fpcY, -D / 2 - 0.04),
-    new THREE.Vector3(0.14, fpcY + 0.005, -D / 2 - 0.15),
-    new THREE.Vector3(0.16, fpcY, -D / 2 - 0.26),
-  ]), 24, 0.014, 8, false), fpcMat);
-  const fpcTip = LX.geo.rbox(0.09, 0.012, 0.04, MTP.mat(0x2b2f36, { metalness: 0.5, roughness: 0.4 }), 0.002, 1);
-  fpcTip.position.set(0.16, fpcY, -D / 2 - 0.29);
-  g.add(fpc, fpcTip);
-
-  // 装配视图:玻璃下隐约的电极网格(真机电容图案)+ 底部两颗微动开关点
-  if (!demo) {
-    const patMat = new THREE.LineBasicMaterial({ color: 0x3a7fae, transparent: true, opacity: 0.18 });
-    const pat = [];
-    for (let i = 0; i <= 14; i++) {
-      const x = -W / 2 + 0.03 + (i / 14) * (W - 0.06);
-      pat.push(x, 0.0545, -D / 2 + 0.03, x, 0.0545, D / 2 - 0.03);
-    }
-    for (let j = 0; j <= 9; j++) {
-      const z = -D / 2 + 0.03 + (j / 9) * (D - 0.06);
-      pat.push(-W / 2 + 0.03, 0.0545, z, W / 2 - 0.03, 0.0545, z);
-    }
-    const pg = new THREE.BufferGeometry();
-    pg.setAttribute('position', new THREE.Float32BufferAttribute(pat, 3));
-    g.add(new THREE.LineSegments(pg, patMat));
-    for (const sx of [-0.3, 0.3]) {
-      const sw = LX.geo.cyl(0.014, 0.002, MTP.mat(0x2a3242, { roughness: 0.4, metalness: 0.3 }), 12);
-      sw.position.set(sx, 0.0545, D / 2 - 0.06);
-      g.add(sw);
-    }
-    return g;
+  if (demo) {
+    const fpc = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([
+      new THREE.Vector3(0.1, fpcY, -D / 2 - 0.04),
+      new THREE.Vector3(0.14, fpcY + 0.005, -D / 2 - 0.15),
+      new THREE.Vector3(0.16, fpcY, -D / 2 - 0.26),
+    ]), 24, 0.014, 8, false), fpcMat);
+    const fpcTip = LX.geo.rbox(0.09, 0.012, 0.04, MTP.mat(0x2b2f36, { metalness: 0.5, roughness: 0.4 }), 0.002, 1);
+    fpcTip.position.set(0.16, fpcY, -D / 2 - 0.29);
+    g.add(fpc, fpcTip);
   }
+
+  // 装配视图:触控板为整块与 C 壳同色系的玻璃,电极在玻璃之下不可见。
+  // 旧实现在玻璃上方 0.5mm 画了蓝色网格 + 两个微动点,看起来像贴了一层电路
+  if (!demo) return g;
 
   // 电极网格:发光网格线(横竖各 8/12 条)
   const gridMat = new THREE.LineBasicMaterial({ color: 0x2a6ba8, transparent: true, opacity: 0.7 });

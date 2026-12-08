@@ -97,9 +97,9 @@ LX.models.ssd.build = function () {
   tpad.position.set(0, 0.052, 0.3);
   g.add(tpad);
 
-  // 单颗固定螺丝
+  // 单颗固定螺丝(M.2 末端的固定凸点位置,在板端之内)
   const screw = LX.geo.cyl(0.012, 0.006, MSD.mat(0x9aa2ad, { metalness: 0.9, roughness: 0.3 }), 12);
-  screw.position.set(0.08, 0.033, -0.72);
+  screw.position.set(0.08, 0.022, -0.36);
   g.add(screw);
 
   return g;
@@ -141,7 +141,6 @@ LX.models.ssd.buildNand = function () {
     stale: () => MSD.mat(0x4a4436, { metalness: 0.15, roughness: 0.55 }),
   };
   const stateMats = { empty: MK.empty(), valid: MK.valid(), stale: MK.stale() };
-  const oldMats = [];
   const blockPages = { A: [], B: [] };
   g.userData.nandState = { blockPages };
   const mkPages = (blockGrp, arr) => {
@@ -162,15 +161,15 @@ LX.models.ssd.buildNand = function () {
   function setPage(block, i, state) {
     const pg = blockPages[block][i];
     pg.state = state;
-    if (pg.material !== stateMats.empty && pg.material !== stateMats.valid && pg.material !== stateMats.stale) {
-      oldMats.push(pg.material); // 闪白等临时材质,记录待释放
-    }
+    // 修复:blockPages 存的是 { mesh, state },材质在 pg.mesh 上。
+    // 旧代码直接读 pg.material → 首次 seed 就抛错,导致整个 NAND 节点空白
+    const mat = pg.mesh.material;
     // 原位改色:不替换材质对象,直接设置颜色与自发光
-    pg.material.color.setHex(state === 'valid' ? 0x2f8f5a : state === 'stale' ? 0x4a4436 : 0xb9bec6);
-    pg.material.emissive.setHex(state === 'valid' ? 0x0f4a2c : 0x000000);
-    pg.material.emissiveIntensity = state === 'valid' ? 0.7 : 0;
-    pg.material.roughness = 0.5;
-    pg.material.metalness = 0.2;
+    mat.color.setHex(state === 'valid' ? 0x2f8f5a : state === 'stale' ? 0x4a4436 : 0xb9bec6);
+    mat.emissive.setHex(state === 'valid' ? 0x0f4a2c : 0x000000);
+    mat.emissiveIntensity = state === 'valid' ? 0.7 : 0;
+    mat.roughness = 0.5;
+    mat.metalness = 0.2;
   }
   function firstEmpty(block) {
     return blockPages[block].findIndex(p => p.state === 'empty');

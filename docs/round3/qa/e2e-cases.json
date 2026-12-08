@@ -1,0 +1,402 @@
+{
+ "total": 20,
+ "pass": 20,
+ "fail": [],
+ "pageErrors": [],
+ "results": [
+  {
+   "id": "U09a",
+   "title": "过渡中连点两个部件 → 落在最后一次请求",
+   "ok": true,
+   "note": "",
+   "ms": 20040,
+   "detail": {
+    "stack": "laptop>interior"
+   },
+   "newErrs": 0
+  },
+  {
+   "id": "U09b",
+   "title": "下钻动画进行中按 ESC → 动画结束后回上级",
+   "ok": true,
+   "note": "",
+   "ms": 13440,
+   "detail": {
+    "stack": "laptop"
+   },
+   "newErrs": 0
+  },
+  {
+   "id": "U09c",
+   "title": "模块导航:搜索\"主板\"并点击跳转",
+   "ok": true,
+   "note": "",
+   "ms": 19852,
+   "detail": {
+    "filtered": [
+     "主板"
+    ],
+    "stack": "laptop>interior>motherboard"
+   },
+   "newErrs": 0
+  },
+  {
+   "id": "U17",
+   "title": "pipeline 汇编:运行 → 寄存器变化 → 重置",
+   "ok": true,
+   "note": "",
+   "ms": 15346,
+   "detail": {
+    "panel": true,
+    "base": "A=0 B=0 D=0 · 就绪 — 输入程序后运行",
+    "afterRun": "A=8 B=0 D=0 · ADD A, 3 → A=8",
+    "afterReset": "A=0 B=0 D=0 · 已重置"
+   },
+   "newErrs": 0
+  },
+  {
+   "id": "U17b",
+   "title": "alu 位翻转:A/B/Cin 按钮 → 状态浮标同步",
+   "ok": true,
+   "note": "",
+   "ms": 20056,
+   "detail": {
+    "base": "A=0 B=0 Cin=0 → Sum=0 Cout=0",
+    "final": "A=1 B=1 Cin=1 → Sum=1 Cout=1",
+    "btnA": "A = 1"
+   },
+   "newErrs": 0
+  },
+  {
+   "id": "U18",
+   "title": "cache 命中 / 未命中对比",
+   "ok": true,
+   "note": "",
+   "ms": 10175,
+   "detail": {
+    "base": "命中:快而稳;未命中:逐级搬运,明显等待",
+    "hit": "命中:数据就在 L1,直达寄存器——绿色确认表示瞬时完成",
+    "miss": "未命中:数据从内存出发,经 L3 → L2 → L1 逐级搬运…(注意进度条与脉冲等待)"
+   },
+   "newErrs": 0
+  },
+  {
+   "id": "U18b",
+   "title": "ramarray 随机地址 / 选中单元",
+   "ok": true,
+   "note": "",
+   "ms": 37451,
+   "detail": {
+    "base": "输入行/列地址,或点击随机",
+    "rnd": "行 31(00011111) · 列 43(00101011) — 交叉点单元格已选通",
+    "sel": "行 12(00001100) · 列 34(00100010) — 交叉点单元格已选通"
+   },
+   "newErrs": 0
+  },
+  {
+   "id": "U19a",
+   "title": "cell 放电 / 充电 / 刷新",
+   "ok": true,
+   "note": "",
+   "ms": 14244,
+   "detail": {
+    "dis": "电荷 4% · 存储值 0 ⚠ 电荷不足,需要刷新!",
+    "chg": "电荷 98% · 存储值 1",
+    "ref": "电荷 93% · 存储值 1"
+   },
+   "newErrs": 0
+  },
+  {
+   "id": "U19b",
+   "title": "display 60Hz / 120Hz 切换",
+   "ok": true,
+   "note": "",
+   "ms": 10935,
+   "detail": {
+    "l120": "120 Hz",
+    "l60": "60 Hz"
+   },
+   "newErrs": 0
+  },
+  {
+   "id": "U19c",
+   "title": "keyswitch 按下 / 松开(面板按钮 → 穹顶压扁/回弹)",
+   "ok": true,
+   "note": "",
+   "ms": 11130,
+   "detail": {
+    "press": "按下 — 穹顶压扁到底,两层薄膜触点导通(电弧 = 信号发出)",
+    "release": "回弹中 — 剪式支架复位,触点即将断开"
+   },
+   "newErrs": 0
+  },
+  {
+   "id": "U19d",
+   "title": "batterycore 充电 / 放电",
+   "ok": true,
+   "note": "",
+   "ms": 18379,
+   "detail": {
+    "charge": "充电中:锂离子从正极穿过隔膜迁移到负极(石墨层)",
+    "discharge": "放电中:锂离子从负极脱嵌,返回正极——电流对外做功"
+   },
+   "newErrs": 0
+  },
+  {
+   "id": "U08",
+   "title": "拆盖(4 步) → 复原 → 进 M.2 → NAND → 返回",
+   "ok": true,
+   "note": "",
+   "ms": 46323,
+   "detail": {
+    "hasBtn": true,
+    "step4": 4,
+    "step0": 0,
+    "atM2": "m2",
+    "atNand": "nand",
+    "stack": "laptop>interior"
+   },
+   "newErrs": 0
+  },
+  {
+   "id": "U12",
+   "title": "电脑模式:真实指针拖窗口标题栏",
+   "ok": true,
+   "note": "",
+   "ms": 23425,
+   "detail": {
+    "before": [
+     490,
+     66
+    ],
+    "after": [
+     580.0114279975184,
+     112.00583277601658
+    ],
+    "moved": true
+   },
+   "newErrs": 0
+  },
+  {
+   "id": "U21",
+   "title": "阅读机位 → 屏幕双击进入(此前超时未取到终态)",
+   "ok": true,
+   "note": "",
+   "ms": 15748,
+   "detail": {
+    "texW": 3072,
+    "stack": "laptop>screen",
+    "state": "part"
+   },
+   "newErrs": 0
+  },
+  {
+   "id": "U04",
+   "title": "深链接 ?n=screen / ?n=display 与两者切换",
+   "ok": true,
+   "note": "",
+   "ms": 74717,
+   "detail": {
+    "screen": {
+     "top": "screen",
+     "label": "显示屏(工作原理)",
+     "hasScreen": false,
+     "meshes": 163,
+     "texW": 352,
+     "errs": 0,
+     "search": "?n=screen&c=5.61%2C5.17%2C11.02&t=-1.10%2C-0.40%2C0.96"
+    },
+    "display": {
+     "top": "display",
+     "label": "显示屏面板",
+     "hasScreen": false,
+     "meshes": 163,
+     "texW": 352,
+     "errs": 0,
+     "search": "?n=display&c=5.61%2C5.17%2C11.02&t=-1.10%2C-0.40%2C0.96"
+    },
+    "back": true,
+    "pageErrors": []
+   },
+   "newErrs": 0
+  },
+  {
+   "id": "U06",
+   "title": "隔离模式(压暗其它件) → 关闭后材质零残留",
+   "ok": true,
+   "note": "",
+   "ms": 23679,
+   "detail": {
+    "hovered": "battery",
+    "on": true,
+    "off": true,
+    "mats": 388,
+    "dimBefore": 11,
+    "dimIsolated": 355,
+    "dimAfter": 11,
+    "diffCount": 0,
+    "diffSample": [],
+    "top": [
+     "interior",
+     "interior"
+    ]
+   },
+   "newErrs": 0
+  },
+  {
+   "id": "U20",
+   "title": "画质:手动三档 / 自动 / 手档不被静默改 / DPR=2 缓冲",
+   "ok": true,
+   "note": "",
+   "ms": 86878,
+   "detail": {
+    "d0": {
+     "mode": "auto",
+     "tier": "性能",
+     "r": 1,
+     "buf": [
+      1440,
+      900
+     ],
+     "fps": 2.5
+    },
+    "seq": [
+     {
+      "mode": "manual",
+      "tier": "高清",
+      "r": 1.5,
+      "buf": [
+       2160,
+       1350
+      ],
+      "fps": 1.7
+     },
+     {
+      "mode": "manual",
+      "tier": "标准",
+      "r": 1,
+      "buf": [
+       1440,
+       900
+      ],
+      "fps": 2.2
+     },
+     {
+      "mode": "manual",
+      "tier": "性能",
+      "r": 1,
+      "buf": [
+       1440,
+       900
+      ],
+      "fps": 2.1
+     }
+    ],
+    "stillManual": {
+     "mode": "manual",
+     "tier": "性能",
+     "r": 1,
+     "buf": [
+      1440,
+      900
+     ],
+     "fps": 2.2
+    },
+    "autoBack": {
+     "mode": "auto",
+     "tier": "高清",
+     "r": 1.5,
+     "buf": [
+      2160,
+      1350
+     ],
+     "fps": 1.7
+    },
+    "d2": {
+     "r": 2,
+     "buf": [
+      2880,
+      1800
+     ],
+     "dpr": 2,
+     "css": [
+      1440,
+      900
+     ]
+    }
+   },
+   "newErrs": 0
+  },
+  {
+   "id": "U24",
+   "title": "GPU 上下文丢失 → 恢复;资源面零外部贴图",
+   "ok": true,
+   "note": "",
+   "ms": 69101,
+   "detail": {
+    "triBefore": 91213,
+    "lose": {
+     "ok": true
+    },
+    "during": {
+     "lostFlag": true,
+     "hint": " · ⚠ GPU 上下文丢失,正在尝试恢复…",
+     "errs": 1
+    },
+    "restored": true,
+    "after": {
+     "lostFlag": false,
+     "tri": 93081,
+     "calls": 259,
+     "hint": ""
+    },
+    "back": true,
+    "types": {
+     "document": 1,
+     "stylesheet": 1,
+     "script": 64
+    },
+    "pageErrors": []
+   },
+   "newErrs": 0
+  },
+  {
+   "id": "U25",
+   "title": "全节点逐个:构建 + 把该节点面板按钮都点一遍",
+   "ok": true,
+   "note": "",
+   "ms": 205676,
+   "detail": {
+    "nodes": 36,
+    "clicks": 35,
+    "bad": [],
+    "thin": []
+   },
+   "newErrs": 0
+  },
+  {
+   "id": "U26",
+   "title": "长时运行:24 次节点循环后的资源计数/错误",
+   "ok": true,
+   "note": "",
+   "ms": 69510,
+   "detail": {
+    "first": {
+     "geo": 176,
+     "tex": 33,
+     "prog": 33,
+     "errs": 0
+    },
+    "last": {
+     "geo": 11,
+     "tex": 26,
+     "prog": 26,
+     "errs": 0
+    },
+    "maxGeo": 395,
+    "maxTex": 38
+   },
+   "newErrs": 0
+  }
+ ]
+}

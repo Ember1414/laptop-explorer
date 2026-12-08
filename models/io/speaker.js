@@ -18,30 +18,30 @@ LX.models.speaker.build = function () {
   const enclosure = MSP.mat(0x262b33, { metalness: 0.2, roughness: 0.8, roughnessMap: LX.textures.grain() });
   for (const x of [-1.4, 1.4]) {
     const unit = new THREE.Group();
-    // 长条密闭腔体
-    const box = LX.geo.rbox(0.2, 0.06, 0.9, enclosure, 0.012, 1);
+    // 长条密闭腔体(F1:70mm,前角扬声器避开前墙)
+    const box = LX.geo.rbox(0.2, 0.06, 0.7, enclosure, 0.012, 1);
     box.position.set(x, 0.03, 0);
     // 前端全频单元:盆架环 + 振膜锥盆 + 折环 + 防尘帽
     const basket = new THREE.Mesh(new THREE.TorusGeometry(0.075, 0.011, 10, 26),
       MSP.mat(0x101318, { metalness: 0.5, roughness: 0.4 }));
     basket.rotation.x = Math.PI / 2;
-    basket.position.set(x, 0.062, -0.22);
+    basket.position.set(x, 0.062, -0.12);
     const surround = new THREE.Mesh(new THREE.TorusGeometry(0.068, 0.006, 8, 26),
       MSP.mat(0x1c2026, { roughness: 0.6 }));
     surround.rotation.x = Math.PI / 2;
-    surround.position.set(x, 0.064, -0.22);
+    surround.position.set(x, 0.064, -0.12);
     const cone = new THREE.Mesh(new THREE.ConeGeometry(0.062, 0.026, 24, 1, true),
       MSP.mat(0x1a1e26, { metalness: 0.3, roughness: 0.5, side: THREE.DoubleSide }));
     cone.rotation.x = Math.PI;
-    cone.position.set(x, 0.058, -0.22);
+    cone.position.set(x, 0.058, -0.12);
     const dustCap = LX.geo.cyl(0.018, 0.01, MSP.mat(0x2e333b, { roughness: 0.4 }), 14);
-    dustCap.position.set(x, 0.076, -0.22);
+    dustCap.position.set(x, 0.076, -0.12);
     // 腔体底部的磁体(外凸)
     const magnet = LX.geo.rbox(0.07, 0.02, 0.07, MSP.mat(0x2a2f38, { metalness: 0.6, roughness: 0.35 }), 0.004, 1);
-    magnet.position.set(x, 0.012, -0.22);
+    magnet.position.set(x, 0.012, -0.12);
     // 引出端子(接主板线缆)
     const terminal = LX.geo.rbox(0.03, 0.012, 0.02, MSP.mat(0xc9a227, { metalness: 0.9, roughness: 0.3 }), 0, 1);
-    terminal.position.set(x, 0.064, 0.32);
+    terminal.position.set(x, 0.064, 0.22);
     unit.add(box, basket, surround, cone, dustCap, magnet, terminal);
     if (x > 0) unit.name = 'speakerdetail'; // 右单元 = "扬声器单元"子节点入口
     g.add(unit);

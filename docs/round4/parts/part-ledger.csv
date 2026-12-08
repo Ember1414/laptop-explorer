@@ -1,0 +1,48 @@
+partId,sourceId,displayName,category,parentId,side,datum,dimensions(mm),quantity,connectorIds,attachmentType,removability,evidenceLevel,sourceRef,uncertainty,nodeIds,meshIds,collisionClass,testIds
+laptop-body,LX.profile.body,机身(合盖三围),chassis,laptop,-,footH=1.5;deckTop=11.6,315.6×222.5×15.36,1,-,装配基准,-,B,PSREF+评测实测,-,laptop,-,env,walk:laptop
+lid-assembly,LX.profile.lid,屏幕总成(A壳+B面+面板),chassis,laptop,-,hingeY=11.6 hingeZ=-D/2,315.6×220.7×3.76(合盖),1,-,转轴旋转,可开合,B,PSREF,-,laptop(screen),-,movable,U16;R4-U06
+interior-cavity,sceneTree#buildInteriorModel,内腔(翻面维修姿态),chassis,interior,-,rotation.z=PI;pos.y=0.23,内腔高 9.3(底盖内面→C壳内面),1,-,-,-,B,拆机文字+模型实测,-,interior,-,env,walk:interior
+bottom-cover,sceneTree#bottom-cover,底盖(D壳+石墨贴+5防丢螺丝+卡扣),chassis,interior,-,y=0.0015(安装态),315.6×222.5×1.1,1,-,螺丝+卡扣,可拆(第1步),B,官方自修指南(5防丢螺丝+后缘卡扣),石墨分区为估算(C),interior,-,removable,td.step1;R4-U04
+motherboard,LX.profile.interior.board,主板(全宽异形板),pcb,interior,-,mountY=4.3 zCenter=-0.53,298×106×1.0,1,-,支撑柱+螺丝,不可独立拆(焊接件所在),C,结构近似(无同板照片),板号/FRU未锁定(G2),motherboard,-,rigid,R4-U02
+cpu-u,LX.pcbLayout#U-CPU,CPU(i7-1355U FCBGA),ic,motherboard,-,pcb顶0.055,35×24 封装,1,-,BGA焊接,不可拆,B(型号)/C(尺寸),PSREF+手册级封装,裸片分区为教学标记,cpu,pipeline,rigid,walk:cpu
+memory-dram,LX.pcbLayout#U-DRAM1..4,板载内存 LPDDR5×4,ic,motherboard,-,pcb顶0.055,13×10 ×4,4,-,BGA焊接,不可拆,B,PSREF(板载16GB),颗粒位置为C级推算,memory,ramarray,rigid,walk:memory
+vrm-assembly,motherboard#vrm,VRM供电(3电感+6MOSFET+5电容+控制IC),power,motherboard,-,pcb顶0.055,约46×42 区域,1,-,SMD焊接,不可拆,C,同类U系列板拓扑,电感3.2mm/电容3.0mm为压高后值,vrm,-,rigid,walk:vrm
+wifi-module,LX.pcbLayout#U-WLAN,无线模组(CNVi板载焊接),ic,motherboard,-,pcb顶0.055,16×12,1,-,焊接(资料冲突:M.2 2230说),不可拆,B(冲突已登记),DEVICE_LOCK §2,实现方式冲突未解,wifi,-,rigid,walk:wifi
+codec-ic,motherboard#codec,音频编解码芯片,ic,motherboard,-,pcb顶0.055,区域件,1,-,SMD焊接,不可拆,C,同类板惯例,型号未知,codec,-,rigid,walk:codec
+rom-bios,motherboard#rom,BIOS芯片(SOIC-8),ic,motherboard,-,pcb顶0.055,SOIC-8,1,-,SOP8焊接,不可拆(可烧录),C,通用惯例,容量16MB为示意,rom,-,rigid,walk:rom
+m2-ssd,LX.profile.interior.ssd,M.2 2280 固态硬盘,storage,motherboard,-,插座z=0.02(板local),80×22×~2.4,1,J-M2,M.2插座+末端螺丝,可拆(第4步),B(规格)/型号未锁,DEVICE_LOCK,颗粒数示意,m2,nand,removable,td.step4;walk:m2
+battery-pack,LX.profile.interior.battery,电池(57Wh 软包),power,interior,-,局部y+0.039(修正后),230×70×5.5,1,J-BATT,螺丝固定,可断开插头(第2步),B(容量)/C(外形),PSREF+拆解文字,电芯数未知(G5),battery,batterycore,removable,td.step2;walk:battery
+battery-plug,sceneTree#conn-battery,电池连接器插头,connector,interior,-,局部(-0.42,0.069,0.02),18×5×14,1,J-BATT,插拔(垂直),可拆(第2步),C,拆解文字(断电池步骤),针脚数/极性未知,conn-battery,-,removable,td.step2
+cooling-assembly,LX.profile.interior.fans,散热模组(双风扇+热管+鳍片+冷头),thermal,interior,-,FAN_Y=0.045,跨后缘,1,-,螺丝,可拆(第3步),B(拓扑)/C(尺寸),LaptopMedia拆解,鳍片/热管尺寸为估算,cooling,-,removable,td.step3;walk:cooling
+fan-rotor-l,cooling#fan-rotor-l,左离心风扇转子,thermal,cooling,L,FAN_Y+0.03,Ø50 级,1,-,轴承压入,随模组拆,B(拓扑)/C(叶片),同上,叶片数/转向估算(C),fan-rotor-l,-,rotating,R4-U05
+fan-rotor-r,cooling#fan-rotor-r,右离心风扇转子,thermal,cooling,R,FAN_Y+0.03,Ø50 级,1,-,轴承压入,随模组拆,B(拓扑)/C(叶片),同上,左右差异未知(C),fan-rotor-r,-,rotating,R4-U05
+heatpipe,cooling#heatpipe,热管(8mm粗压扁)+冷头,thermal,cooling,-,PY=0.088,8×2.5 截面,1,-,冷头螺丝+TIM,随模组拆,B(拓扑)/C(尺寸),同上,截面为估算,heatpipe,-,removable,td.step3
+fin-stack,cooling#fin-stack,散热鳍片组×2,thermal,cooling,-,y=0.068 z=-0.88,28片×0.45 ×2,2,-,与热管/风道焊接,随模组拆,B(拓扑)/C(尺寸),同上,片数为估算,fin-stack,-,rigid,walk:cooling
+speaker-l,models/io/speaker.js,左扬声器(2W),audio,interior,L,局部y0.030 z=0.68,20×70,1,-,螺丝/胶,随模组,B(存在)/C(尺寸),PSREF+拆解,音腔细节未知,speaker,speakerdetail,removable,walk:speaker
+speaker-r,models/io/speaker.js,右扬声器(2W),audio,interior,R,局部y0.030 z=0.68,20×70,1,-,螺丝/胶,随模组,B(存在)/C(尺寸),同上,-,speaker,-,removable,walk:speaker
+cable-speaker,sceneTree#cable-speaker,扬声器线束×2,cable,interior,LR,元件面,截面~8mm,2,-,插接端子,随扬声器,B(端点)/C(路径),B10线束台账,路径为结构近似,cable-speaker,-,flex,R4-U05
+keyboard-assembly,models/io/keyboard.js,键盘(6行US ANSI),input,laptop,-,zCenter=-0.355,292×117.5,1,-,FPC到主板,随C壳,B,PSREF,地区版本未锁(G7),keyboard,keyswitch,rigid,walk:keyboard;R4-U03
+touchpad-assembly,models/io/touchpad.js,触控板(110×65玻璃),input,laptop,-,zCenter=0.0685,110×65,1,-,FPC到主板,随C壳,B,官方规格,-,touchpad,-,rigid,walk:touchpad
+camera-module,models/io/camera.js,摄像头模组(FHD+电子隐私开关),input,lid,-,B面顶部,~6×6×4,1,-,FPC,随屏,B,PSREF,-,camera,-,rigid,walk:camera
+hinge-l/lr,models/hinge.js,转轴×2(0-180°),chassis,laptop,LR,hingeY=0.116(修正后),Ø6×38,2,-,螺丝固定,随壳,B(数量)/C(内部),DEVICE_LOCK,内部摩擦机构为示意(G4),hinge,-,movable,R4-U06
+charger-brick,models/power/charger.js,电源适配器(65W USB-C),power,laptop外部,-,-,~-,-,1,USB-C,线缆连接,B,PSREF,-,charger,-,rigid,walk:charger
+screen-panel,LX.profile.screen,屏幕面板(14" IPS 2240×1400),display,lid,-,面板模组厚2.4,301.55×188.47,1,eDP,FPC压接,随屏,B,PSREF,面板型号未锁定(G1),screen,display,rigid,walk:screen;U21
+cable-edp,sceneTree#cable-edp,eDP屏幕排线,cable,motherboard→lid,-,主板eDP座(-0.35,-1.03)→铰链→屏,宽3.4×0.5,1,eDP,压接,随屏,B(端点)/C(路径),B10线束台账,针脚/电压待核实(A08边界),cable-edp,-,flex,R4-U05
+cable-wlan-main,sceneTree#cable-wlan-main,WLAN主天线同轴,cable,motherboard→lid,-,IPEX座(-0.80,-0.78)→左屏框天线,Ø~0.9mm,1,IPEX,扣合,随模组,B(端点)/C(路径),B10线束台账,Main/Aux标签待核实(A13),cable-wlan-main,-,flex,R4-U05
+cable-wlan-aux,sceneTree#cable-wlan-aux,WLAN辅天线同轴,cable,motherboard→lid,-,IPEX座(-0.80,-0.84)→右屏框天线,Ø~0.9mm,1,IPEX,扣合,随模组,B(端点)/C(路径),B10线束台账,路径为结构近似(A14),cable-wlan-aux,-,flex,R4-U05
+antenna-patches,sceneTree#antenna,屏框内贴片天线×2,rf,lid,LR,局部(±1.31,0.152,-2.95),5×16 ×2,2,IPEX端点,贴合,B(存在)/C(位置),拆解文字(屏框内天线),具体形式未知,-,-,rigid,-
+port-tb4-l1,motherboard#port-tb4-l1,左侧USB-C/TB4插座#1,port,motherboard,L,板local(-1.44,-0.29),9×12 壳体,1,-,板脚焊接,不可拆,B(位置)/C(内部),PSREF接口布局,内部舌片/触点为通用结构(C),port-tb4-l1,-,rigid,R4-U03;newparts
+port-tb4-l2,motherboard#port-tb4-l2,左侧USB-C/TB4插座#2,port,motherboard,L,板local(-1.44,-0.03),9×12 壳体,1,-,板脚焊接,不可拆,B(位置)/C(内部),PSREF,同上,port-tb4-l2,-,rigid,newparts
+port-hdmi,motherboard#port-hdmi,HDMI插座,port,motherboard,L,板local(-1.44,0.29),14.2×15.2 壳体,1,-,板脚焊接,不可拆,B(位置)/C(内部),PSREF,pinout为通用标准,port-hdmi,-,rigid,newparts
+port-usba-l,motherboard#port-usba-l,左侧USB-A插座,port,motherboard,L,板local(-1.44,0.59),12×13 壳体,1,-,板脚焊接,不可拆,B(位置)/C(内部),PSREF,Always-on是否实装待核(A05),port-usba-l,-,rigid,newparts
+port-usba-r,motherboard#port-usba-r,右侧USB-A插座,port,motherboard,R,板local(1.44,-0.19),12×13 壳体,1,-,板脚焊接,不可拆,B(位置)/C(内部),PSREF,-,port-usba-r,-,rigid,newparts
+port-jack,motherboard#port-jack,3.5mm耳麦组合插座,port,motherboard,R,板local(1.44,0.25),Ø7 壳体,1,-,板脚焊接,不可拆,B(位置)/C(内部),PSREF,CTIA/OMTP待核实(A06),port-jack,-,rigid,newparts
+port-kensington,sceneTree#port-kensington,Kensington nano锁孔,port,interior(右墙),R,机身(1.528,0.065,0.55),7.2×2.2 开孔,1,-,机壳内衬,随壳,B(位置)/C(内衬),PSREF+用户指南,内部锁机构不臆造(A07),port-kensington,-,rigid,newparts
+pmic-teach,boardParts#pmic,PMIC电源时序(教学),teach-node,motherboard,-,板local(-0.30,0.30),18×16 封装,1,-,SMD焊接,不可拆,C,存在性有依据/型号未知,-,pmic,-,rigid,walk:pmic
+clocktree-teach,boardParts#clocktree,时钟树(教学),teach-node,motherboard,-,板local(-0.52,-0.30),14×12,1,-,SMD焊接,不可拆,C,存在性有依据/型号未知,-,clocktree,-,rigid,walk:clocktree
+ecmatrix-teach,boardParts#ecmatrix,EC键盘矩阵(教学),teach-node,motherboard,-,板local(0.24,0.40),16×14,1,-,SMD焊接,不可拆,C,存在性有依据/型号未知,-,ecmatrix,-,rigid,walk:ecmatrix
+chargeric-teach,boardParts#chargeric,充电IC(教学),teach-node,motherboard,-,板local(-0.62,0.40),18×15,1,-,SMD焊接,不可拆,C,存在性有依据/型号未知,-,chargeric,-,rigid,walk:chargeric
+hallsensor-teach,boardParts#hallsensor,霍尔传感器(教学),teach-node,motherboard,-,板local(0.40,0.46),7×5,1,-,SMD焊接,不可拆,C,存在性有依据/型号未知,-,hallsensor,-,rigid,walk:hallsensor
+shield-cans,motherboard#shield,屏蔽罩×2(无线/电源区),mech,motherboard,-,can顶0.079,20×17 / 24×20,2,-,卡扣/焊接,可掀(教学),C,真机工艺惯例,具体布局未核验,-,-,rigid,-
+mount-holes,motherboard#安装孔,主板安装孔×6,mech,motherboard,-,板厚内,Ø2×1.4,6,-,螺柱穿入,-,C,工艺惯例,孔位为估算,-,-,rigid,-
+screws-bottom,sceneTree#screwPts,底盖防丢螺丝×5,mech,interior,-,盖板外面,Ø4.8,5,-,防丢(旋出后留盖),可旋出,B,官方自修指南,-,-,-,fastener,td.step1

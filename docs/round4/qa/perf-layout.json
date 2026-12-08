@@ -1,0 +1,147 @@
+{
+  "perf": [
+    {
+      "id": "laptop",
+      "calls": 259,
+      "triRendered": 93081,
+      "meshes": 117,
+      "inst": 15,
+      "batch": null,
+      "stats": {
+        "node": "laptop",
+        "fps": 4.5,
+        "calls": 248,
+        "triangles": 91213,
+        "dpr": 1.5,
+        "post": {
+          "enabled": true,
+          "ssao": false,
+          "bloom": true,
+          "fxaa": false,
+          "vignette": true
+        }
+      }
+    },
+    {
+      "id": "interior",
+      "calls": 98,
+      "triRendered": 10969,
+      "meshes": 427,
+      "inst": 36,
+      "batch": null,
+      "stats": {
+        "node": "interior",
+        "fps": 4,
+        "calls": 98,
+        "triangles": 10969,
+        "dpr": 1,
+        "post": {
+          "enabled": true,
+          "ssao": false,
+          "bloom": true,
+          "fxaa": false,
+          "vignette": true
+        }
+      }
+    },
+    {
+      "id": "motherboard",
+      "calls": 389,
+      "triRendered": 56419,
+      "meshes": 156,
+      "inst": 45,
+      "batch": {
+        "candidates": 220,
+        "removed": 153,
+        "keptSmall": 67,
+        "buckets": 24,
+        "batched": 153
+      },
+      "stats": {
+        "node": "motherboard",
+        "fps": 4,
+        "calls": 389,
+        "triangles": 56419,
+        "dpr": 1,
+        "post": {
+          "enabled": true,
+          "ssao": false,
+          "bloom": true,
+          "fxaa": false,
+          "vignette": true
+        }
+      }
+    }
+  ],
+  "narrow": {
+    "node": "laptop",
+    "ndc": {
+      "x": [
+        -1.39,
+        1.3
+      ],
+      "y": [
+        -0.47,
+        0.54
+      ]
+    },
+    "errs": 0,
+    "diag": {
+      "mode": "auto",
+      "tier": "标准",
+      "css": [
+        390,
+        844
+      ],
+      "sysDPR": 2,
+      "r": 1.5,
+      "drawingBuffer": [
+        585,
+        1266
+      ],
+      "maxTexDim": 4096,
+      "flags": {
+        "bloom": true,
+        "fxaa": false,
+        "ssao": false,
+        "vignette": true
+      },
+      "fps": 1.7,
+      "composer": {
+        "pr": 1.5,
+        "rt1": [
+          585,
+          1266
+        ],
+        "samples": 4
+      },
+      "passes": [
+        {
+          "name": "RenderPass",
+          "enabled": true
+        },
+        {
+          "name": "SSAOPass",
+          "enabled": false
+        },
+        {
+          "name": "UnrealBloomPass",
+          "enabled": true
+        },
+        {
+          "name": "ShaderPass",
+          "enabled": true
+        },
+        {
+          "name": "ShaderPass",
+          "enabled": true
+        }
+      ],
+      "ssaoBeauty": [
+        585,
+        1266
+      ]
+    }
+  },
+  "pageErrors": []
+}

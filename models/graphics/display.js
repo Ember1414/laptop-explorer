@@ -26,12 +26,21 @@ function dLabel(text, color) {
   tex.encoding = THREE.sRGBEncoding;
   const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false }));
   sp.scale.set(1.15, 0.23, 1);
+  // M1:支持运行时改字(刷新率标签随 deviceState 切换 60/120)
+  sp.userData.redraw = function (text, col) {
+    g.clearRect(0, 0, c.width, c.height);
+    g.fillStyle = col;
+    g.fillText(text, 180, 48);
+    tex.needsUpdate = true;
+  };
   return sp;
 }
 
 LX.models.display.build = function () {
   const g = new THREE.Group();
   const api = {};
+  // M1:状态单例必须在 hzLabel/扫描状态机等任何引用之前声明(避免 TDZ)
+  const DSH = LX.deviceState;
 
   /* ================= LCD 分层堆叠(左,x=-1.55) ================= */
   const lcd = new THREE.Group();
@@ -154,13 +163,16 @@ LX.models.display.build = function () {
   const fbLabel = dLabel('Framebuffer → 像素(逐行扫描)', '#8fd4ff');
   fbLabel.position.set(0, 1.52, 0);
   fb.add(fbLabel);
-  const hzLabel = dLabel('60 Hz', '#51e88c');
+  const hzLabel = dLabel(`${(DSH && DSH.state.displayHz) || 60} Hz`,
+    (DSH && DSH.state.displayHz) >= 120 ? '#ffd75e' : '#51e88c');
   hzLabel.position.set(0, 0.12, 0);
   fb.add(hzLabel);
   g.add(fb);
 
-  /* ----- 扫描状态机 ----- */
-  let hz = 60;              // 每秒扫过的"遍"数
+  /* ----- 扫描状态机 -----
+   * M1:刷新率迁入 LX.deviceState——重建模型/重进节点后保持上次
+   * 选择,3D 标签与扫描速度按当前状态初始化。 */
+  let hz = (DSH && DSH.state.displayHz) || 60; // 每秒扫过的"遍"数
   let scanY = 0;            // 0..1 扫描位置
   let oledPulse = 0;
 
@@ -228,12 +240,16 @@ LX.models.display.build = function () {
   g.userData.api = {
     setHz(v) {
       hz = v;
+      if (DSH) DSH.set('displayHz', v); // M1:状态持久化(重建模型后保留)
+      if (hzLabel && hzLabel.userData.redraw) hzLabel.userData.redraw(`${v} Hz`, v >= 120 ? '#ffd75e' : '#51e88c');
       const el = document.getElementById('hz-label');
       if (el) {
         el.textContent = `${v} Hz`;
         el.style.color = v >= 120 ? '#ffd75e' : '#51e88c';
       }
-      const st = document.getElementById('cache-status');
+      // E11 修复:状态只写本模块的 #hz-status(display-panel),
+      // 旧实现写 #cache-status 会污染缓存模块的面板 DOM
+      const st = document.getElementById('hz-status');
       if (st) st.textContent = `刷新率 ${v}Hz:扫描周期 ${(1 / v).toFixed(3)}s——高刷新率 = 同样内容每秒被"重画"更多遍,运动更顺滑`;
     },
   };

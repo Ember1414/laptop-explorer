@@ -1,0 +1,236 @@
+﻿[
+ {
+  "id": "motherboard",
+  "total": 131,
+  "pairs": [
+   {
+    "a": "BoxGeometry",
+    "b": "TubeGeometry",
+    "pen": 0.0328,
+    "vol": 0.000153
+   },
+   {
+    "a": "BoxGeometry",
+    "b": "BoxGeometry",
+    "pen": 0.0269,
+    "vol": 0.000237
+   },
+   {
+    "a": "BoxGeometry",
+    "b": "BoxGeometry",
+    "pen": 0.0269,
+    "vol": 0.000237
+   },
+   {
+    "a": "TorusGeometry",
+    "b": "CylinderGeometry",
+    "pen": 0.0265,
+    "vol": 0.000189
+   },
+   {
+    "a": "TorusGeometry",
+    "b": "CylinderGeometry",
+    "pen": 0.0265,
+    "vol": 0.000189
+   },
+   {
+    "a": "TorusGeometry",
+    "b": "CylinderGeometry",
+    "pen": 0.0265,
+    "vol": 0.000189
+   },
+   {
+    "a": "TorusGeometry",
+    "b": "CylinderGeometry",
+    "pen": 0.0265,
+    "vol": 0.000189
+   },
+   {
+    "a": "TorusGeometry",
+    "b": "CylinderGeometry",
+    "pen": 0.0265,
+    "vol": 0.000189
+   },
+   {
+    "a": "BoxGeometry",
+    "b": "TubeGeometry",
+    "pen": 0.0264,
+    "vol": 0.000042
+   },
+   {
+    "a": "CylinderGeometry",
+    "b": "CylinderGeometry",
+    "pen": 0.0228,
+    "vol": 0.000027
+   },
+   {
+    "a": "CylinderGeometry",
+    "b": "CylinderGeometry",
+    "pen": 0.0228,
+    "vol": 0.000027
+   },
+   {
+    "a": "vrm",
+    "b": "vrm",
+    "pen": 0.02,
+    "vol": 0.000061
+   }
+  ]
+ },
+ {
+  "id": "interior",
+  "total": 323,
+  "pairs": [
+   {
+    "a": "cooling",
+    "b": "cooling",
+    "pen": 0.055,
+    "vol": 0.002574
+   },
+   {
+    "a": "cooling",
+    "b": "cooling",
+    "pen": 0.055,
+    "vol": 0.002574
+   },
+   {
+    "a": "interior-flipped",
+    "b": "wires",
+    "pen": 0.05,
+    "vol": 0.001858
+   },
+   {
+    "a": "interior-flipped",
+    "b": "wires",
+    "pen": 0.05,
+    "vol": 0.007577
+   },
+   {
+    "a": "hinge",
+    "b": "wires",
+    "pen": 0.0485,
+    "vol": 0.00451
+   },
+   {
+    "a": "cooling",
+    "b": "wires",
+    "pen": 0.0465,
+    "vol": 0.006894
+   },
+   {
+    "a": "cooling",
+    "b": "wires",
+    "pen": 0.0465,
+    "vol": 0.002177
+   },
+   {
+    "a": "cooling",
+    "b": "wires",
+    "pen": 0.0465,
+    "vol": 0.005909
+   },
+   {
+    "a": "cooling",
+    "b": "wires",
+    "pen": 0.0465,
+    "vol": 0.002176
+   },
+   {
+    "a": "interior-flipped",
+    "b": "motherboard",
+    "pen": 0.0401,
+    "vol": 0.000084
+   },
+   {
+    "a": "motherboard",
+    "b": "wires",
+    "pen": 0.0395,
+    "vol": 0.00053
+   },
+   {
+    "a": "interior-flipped",
+    "b": "wires",
+    "pen": 0.0385,
+    "vol": 0.000146
+   }
+  ]
+ },
+ {
+  "id": "laptop",
+  "total": 104,
+  "pairs": [
+   {
+    "a": "laptop-root",
+    "b": "laptop-root",
+    "pen": 0.3859,
+    "vol": 2.649593
+   },
+   {
+    "a": "laptop-root",
+    "b": "screen",
+    "pen": 0.3266,
+    "vol": 1.827985
+   },
+   {
+    "a": "laptop-root",
+    "b": "screen",
+    "pen": 0.3266,
+    "vol": 1.827985
+   },
+   {
+    "a": "laptop-root",
+    "b": "hinge",
+    "pen": 0.0775,
+    "vol": 0.004168
+   },
+   {
+    "a": "charger",
+    "b": "charger",
+    "pen": 0.0663,
+    "vol": 0.000657
+   },
+   {
+    "a": "charger",
+    "b": "laptop-root",
+    "pen": 0.052,
+    "vol": 0.000225
+   },
+   {
+    "a": "laptop-root",
+    "b": "laptop-root",
+    "pen": 0.05,
+    "vol": 0.000441
+   },
+   {
+    "a": "laptop-root",
+    "b": "laptop-root",
+    "pen": 0.05,
+    "vol": 0.000364
+   },
+   {
+    "a": "laptop-root",
+    "b": "laptop-root",
+    "pen": 0.05,
+    "vol": 0.000364
+   },
+   {
+    "a": "laptop-root",
+    "b": "hinge",
+    "pen": 0.05,
+    "vol": 0.001681
+   },
+   {
+    "a": "laptop-root",
+    "b": "hinge",
+    "pen": 0.0485,
+    "vol": 0.002557
+   },
+   {
+    "a": "laptop-root",
+    "b": "laptop-root",
+    "pen": 0.046,
+    "vol": 0.00431
+   }
+  ]
+ }
+]

@@ -26,6 +26,31 @@ LX.ui.infoPanel = {
     el.label.textContent = node.label;
     el.desc.textContent = node.description;
     el.enterTip.style.display = node.children.length ? '' : 'none'; // 叶子节点隐藏提示(需求 5)
+    this.renderSpec(node);
+  },
+
+  /** G2:右侧规格栏(只有带 spec 的节点才显示) */
+  renderSpec(node) {
+    const box = document.getElementById('spec-box');
+    const list = document.getElementById('spec-list');
+    if (!box || !list) return;
+    const spec = node.spec;
+    if (!spec) { box.style.display = 'none'; return; }
+    box.style.display = '';
+    list.innerHTML = '';
+    Object.keys(spec).forEach((k) => {
+      const row = document.createElement('div');
+      row.className = 'spec-row';
+      const kk = document.createElement('span');
+      kk.className = 'spec-key';
+      kk.textContent = k;
+      const vv = document.createElement('span');
+      vv.className = 'spec-val';
+      vv.textContent = spec[k];
+      row.appendChild(kk);
+      row.appendChild(vv);
+      list.appendChild(row);
+    });
   },
 
   /** 悬停提示文字(空串 = 清除) */

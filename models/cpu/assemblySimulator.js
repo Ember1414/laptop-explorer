@@ -92,7 +92,11 @@ LX.sim.parse = function (code) {
     const rcol = document.getElementById('ram-col');
     if (rs) rs.addEventListener('click', () => {
       const a = ramApi();
-      if (a) a.select(Math.min(199, Math.max(0, +rrow.value | 0)), Math.min(199, Math.max(0, +rcol.value | 0)));
+      if (!a) return;
+      a.select(Math.min(199, Math.max(0, +rrow.value | 0)), Math.min(199, Math.max(0, +rcol.value | 0)));
+      // 手动选中同样要回写状态浮标(旧实现只有"随机"分支写,点"选中该单元"没有任何文字反馈)
+      const stEl = document.getElementById('ram-status');
+      if (stEl) stEl.textContent = a.status();
     });
     if (rr) rr.addEventListener('click', () => {
       const a = ramApi();
@@ -120,10 +124,12 @@ LX.sim.parse = function (code) {
     bindCell('cell-discharge', a => a.discharge());
     bindCell('cell-refresh', a => a.refresh());
 
-    // 显示面板:刷新率切换
+    // 显示面板:刷新率切换(screen 与 display 是同一模块的两个入口,E04)
     const dispApi = () => {
       const m = window.__mgr;
-      if (!m || m.stack[m.stack.length - 1].id !== 'display') return null;
+      if (!m) return null;
+      const id = m.stack[m.stack.length - 1].id;
+      if (id !== 'display' && id !== 'screen') return null;
       return m.currentGroup.userData.api || null;
     };
     const h60 = document.getElementById('hz-60');
@@ -153,6 +159,59 @@ LX.sim.parse = function (code) {
     if (bc) bc.addEventListener('click', () => { const a = batApi(); if (a) a.setMode('charge'); });
     if (bd) bd.addEventListener('click', () => { const a = batApi(); if (a) a.setMode('discharge'); });
 
+    // 拆装流程(内部节点):上一步/下一步/复原 + 步骤清单渲染
+    const tdApi = () => {
+      const m = window.__mgr;
+      if (!m || m.stack[m.stack.length - 1].id !== 'interior') return null;
+      return m.currentGroup.userData.teardown || null;
+    };
+    const G = window.LX.assemblyGraph;
+    const tdSteps = document.getElementById('td-steps');
+    const tdStatus = document.getElementById('td-status');
+    const tdNames = G ? G.order.map((id) => G.steps[id].label) : [];
+    /* 底盖也是可体验的第一步(ROUND3_INTERACTION_DISPLAY_QA §5):
+     * 内部节点开场为完整装配态,step 0 = 待取底盖。 */
+    function tdRender() {
+      const a = tdApi(); if (!a) return;
+      if (tdSteps) {
+        tdSteps.innerHTML = tdNames.map((n, i) => {
+          const done = i < a.step;
+          const cur = !done && i === a.step;
+          return (done ? '<span style="color:#51e88c">✓</span> ' : cur ? '<span style="color:#4cc2ff">▶</span> ' : '○ ') + n;
+        }).join('<br>');
+      }
+      if (tdStatus) {
+        if (a.step >= tdNames.length) tdStatus.textContent = '全部拆出 — 复原按逆序装回:SSD → 散热 → 电池插头 → 底盖';
+        else tdStatus.textContent = '下一步:' + tdNames[a.step] + ' — ' + (G ? G.steps[G.order[a.step]].detail : '');
+      }
+    }
+    const tdn = document.getElementById('td-next');
+    const tdp = document.getElementById('td-prev');
+    const tdr = document.getElementById('td-reset');
+    if (tdn) tdn.addEventListener('click', () => { const a = tdApi(); if (a) { a.next(); tdRender(); } });
+    if (tdp) tdp.addEventListener('click', () => { const a = tdApi(); if (a) { a.prev(); tdRender(); } });
+    if (tdr) tdr.addEventListener('click', () => { const a = tdApi(); if (a) { a.reset(); tdRender(); } });
+    // 节点切换时刷新一次清单
+    const _origShow = window.__mgr && window.__mgr.showNode;
+    if (tdSteps) setInterval(tdRender, 500); // 轻量轮询保持面板与状态同步
+
+    // 主板:翻面(背面资料未取得时只显示裸板背面 + 明示,不绘制推测走线)
+    const mbFlip = document.getElementById('mb-flip');
+    const mbStatus = document.getElementById('mb-status');
+    let mbFlipped = false;
+    if (mbFlip) mbFlip.addEventListener('click', () => {
+      const m = window.__mgr;
+      if (!m || m.stack[m.stack.length - 1].id !== 'motherboard') return;
+      const g = m.currentGroup;
+      if (!g || !g.userData.setFlipped) return;
+      mbFlipped = !mbFlipped;
+      g.userData.setFlipped(mbFlipped);
+      mbFlip.textContent = mbFlipped ? '↻ 翻回正面' : '↻ 翻面(看背面)';
+      if (mbStatus) mbStatus.textContent = mbFlipped
+        ? '背面:仅示可推断结构(封装焊球阵列 / 板边 8 层叠层 / 连接器焊尾);同板背面高清未取得,不画推测走线'
+        : '元件面朝上 · 背面资料未取得(点上方按钮可翻面)';
+    });
+
     // 散热:负载滑块
     const cl = document.getElementById('cool-load');
     const coolApi = () => {
@@ -172,6 +231,18 @@ LX.sim.parse = function (code) {
     };
     if (pnv) pnv.addEventListener('input', () => { const a = pnApi(); if (a) a.setV((+pnv.value) / 10); });
     if (pna) pna.addEventListener('click', () => { const a = pnApi(); if (a) a.resumeAuto(); });
+
+    // 晶体管:E07 MOSFET 栅压 + CMOS 反相器输入
+    const mosvg = document.getElementById('mos-vg');
+    const mosauto = document.getElementById('mos-auto');
+    const cmost = document.getElementById('cmos-toggle');
+    if (mosvg) mosvg.addEventListener('input', () => { const a = pnApi(); if (a) a.setVg((+mosvg.value) / 10); });
+    if (mosauto) mosauto.addEventListener('click', () => { const a = pnApi(); if (a) a.resumeAutoMos(); });
+    if (cmost) cmost.addEventListener('click', () => {
+      const a = pnApi(); if (!a) return;
+      const input = a.toggleCmos();
+      cmost.textContent = '⇄ CMOS 输入:' + input;
+    });
 
     // 电子管:栅极电压 + 电源
     const tvg = document.getElementById('tube-vg');

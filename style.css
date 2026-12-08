@@ -1,8 +1,29 @@
+:root {
+  /* R2 设计系统 token(单一定义,全站 UI 引用) */
+  --bg: #0d1117;
+  --panel-bg: rgba(16, 20, 26, 0.78);
+  --panel-line: rgba(255, 255, 255, 0.07);
+  --accent: #4cc2ff;        /* 主强调:链接/焦点/选中 */
+  --accent-soft: #8fd4ff;   /* 次强调:标题/按钮文字 */
+  --warn: #ffe066;          /* 悬停提示 */
+  --ok: #8fe3b8;            /* 成功/模式激活 */
+  --text: #e6edf3;          /* 正文 */
+  --text-dim: #9aa4b2;      /* 次要说明 */
+  --text-mute: #7d8590;     /* 元数据 */
+  --line: #2d333b;          /* 边框 */
+  --btn-bg: #21262d;
+  --btn-bg-hover: #2a3138;
+  --r-lg: 12px; --r-md: 8px; --r-sm: 6px;
+  --blur: blur(14px) saturate(1.1);
+  --mono: "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
+}
+
 * { margin: 0; padding: 0; box-sizing: border-box; }
 html, body { height: 100%; overflow: hidden; background: #0d1117; }
 body {
-  font-family: "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
-  color: #e6edf3;
+  /* G1:优先 Inter / JetBrains Mono,未安装时回退到系统字体(不引入外部字体请求) */
+  font-family: "Inter", "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+  color: var(--text);
 }
 #app { position: fixed; inset: 0; }
 #app canvas { display: block; }
@@ -19,12 +40,12 @@ body {
 }
 #title {
   font-size: 14px; letter-spacing: 2px;
-  color: #7d8590; text-transform: uppercase;
+  color: var(--text-mute); text-transform: uppercase;
 }
 #breadcrumb { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 18px; }
-.crumb { color: #4cc2ff; cursor: pointer; transition: color .15s; }
-.crumb:hover { color: #ffe066; }
-.crumb.active { color: #e6edf3; cursor: default; font-weight: 600; }
+.crumb { color: var(--accent); cursor: pointer; transition: color .15s; }
+.crumb:hover { color: var(--warn); }
+.crumb.active { color: var(--text); cursor: default; font-weight: 600; }
 .sep { color: #484f58; }
 
 /* 底部:信息面板 */
@@ -34,42 +55,43 @@ body {
   background: linear-gradient(to top, rgba(13,17,23,.9), rgba(13,17,23,0));
 }
 #panel-inner {
-  max-width: 640px;
-  background: rgba(22,27,34,.82);
-  border: 1px solid #2d333b;
+  max-width: 900px;
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-line);
   border-radius: 0 0 12px 12px;
   border-top: none;
   padding: 14px 20px 16px;
-  backdrop-filter: blur(6px);
+  backdrop-filter: var(--blur);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
 }
 /* 可折叠介绍面板:标题条 + 折叠态 */
 #panel-header {
-  max-width: 640px;
+  max-width: 900px;
   display: flex; align-items: center; justify-content: space-between;
-  background: rgba(22,27,34,.86);
-  border: 1px solid #2d333b;
-  border-radius: 12px 12px 0 0;
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-line);
+  border-radius: var(--r-lg) 12px 0 0;
   padding: 7px 14px;
   cursor: pointer; user-select: none;
-  font-size: 13px; color: #8fd4ff; font-weight: 600;
-  backdrop-filter: blur(6px);
+  font-size: 13px; color: var(--accent-soft); font-weight: 600;
+  backdrop-filter: var(--blur);
 }
-#panel.collapsed #panel-header { border-radius: 12px; }
+#panel.collapsed #panel-header { border-radius: var(--r-lg); }
 #panel.collapsed #panel-inner { display: none; }
 #panel-toggle {
-  background: none; border: none; color: #8fd4ff;
+  background: none; border: none; color: var(--accent-soft);
   font-size: 15px; line-height: 1; cursor: pointer; padding: 0 2px;
   transition: transform .18s ease;
 }
 #panel.collapsed #panel-toggle { transform: rotate(-90deg); }
 #node-label { font-size: 20px; font-weight: 700; margin-bottom: 6px; }
-#node-desc { font-size: 14px; line-height: 1.7; color: #9aa4b2; }
-#hover-hint { margin-top: 8px; font-size: 13px; color: #ffe066; min-height: 18px; }
+#node-desc { font-size: 14px; line-height: 1.7; color: var(--text-dim); }
+#hover-hint { margin-top: 8px; font-size: 13px; color: var(--warn); min-height: 18px; }
 #enter-tip {
-  margin-top: 10px; font-size: 12px; color: #7d8590;
+  margin-top: 10px; font-size: 12px; color: var(--text-mute);
   display: flex; gap: 14px; flex-wrap: wrap;
 }
-#enter-tip b { color: #4cc2ff; font-weight: 600; }
+#enter-tip b { color: var(--accent); font-weight: 600; }
 
 /* 节点专属交互面板(汇编/ALU/缓存演示) */
 .overlay-panel {
@@ -78,30 +100,31 @@ body {
 }
 .overlay-inner {
   width: 260px;
-  background: rgba(22,27,34,.88);
-  border: 1px solid #2d333b;
-  border-radius: 12px;
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-line);
+  border-radius: var(--r-lg);
   padding: 12px 14px;
-  backdrop-filter: blur(6px);
+  backdrop-filter: var(--blur);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
 }
-.overlay-title { font-size: 12px; color: #7d8590; margin-bottom: 8px; }
+.overlay-title { font-size: 12px; color: var(--text-mute); margin-bottom: 8px; }
 #asm-code {
   width: 100%; height: 96px;
   background: #0d1117; color: #9fe8b5;
-  border: 1px solid #2d333b; border-radius: 6px;
-  font: 13px/1.5 monospace;
+  border: 1px solid #2d333b; border-radius: var(--r-sm);
+  font: 13px/1.5 "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
   padding: 6px 8px; resize: vertical;
   outline: none;
 }
-#asm-code:focus { border-color: #4cc2ff; }
+#asm-code:focus { border-color: var(--accent); }
 .overlay-btns { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
 .overlay-btns button {
-  background: #21262d; color: #e6edf3;
-  border: 1px solid #388bfd40; border-radius: 6px;
+  background: #21262d; color: var(--text);
+  border: 1px solid #388bfd40; border-radius: var(--r-sm);
   padding: 5px 10px; font-size: 12px; cursor: pointer;
   transition: background .15s, border-color .15s;
 }
-.overlay-btns button:hover { background: #2a3138; border-color: #4cc2ff; }
+.overlay-btns button:hover { background: #2a3138; border-color: var(--accent); }
 #asm-status, #alu-status, #cache-status {
   margin-top: 8px; font-size: 12px; color: #9fe8b5;
   font-family: monospace; min-height: 16px;

@@ -23,8 +23,8 @@ LX.models.hinge.buildBarrels = function (spacing = 0.9, len = 0.6, r = 0.045) {
     cap.position.set(x + Math.sign(x) * (len / 2 + 0.012), 0, 0);
     g.add(cap);
   }
-  // 扭矩屏蔽罩(连接屏幕与 C 壳的金属桥架)
-  const shield = LX.geo.rbox(0.62, 0.09, 0.15, LX.materials.alu(), 0.01, 1);
+  // 扭矩屏蔽罩(连接屏幕与 C 壳的金属桥架;与机身同色的哑光黑涂层)
+  const shield = LX.geo.rbox(0.62, 0.09, 0.15, LX.materials.magPaint(), 0.01, 1);
   shield.position.set(0, 0.015, 0);
   g.add(shield);
   return g;
@@ -85,7 +85,7 @@ LX.models.hinge.buildDetail = function () {
 
   // 屏幕示意杆(从转轴伸出,可停任意角度)
   const lidArm = new THREE.Group();
-  const arm = LX.geo.rbox(0.16, 0.9, 0.06, LX.materials.alu(), 0.01, 2);
+  const arm = LX.geo.rbox(0.16, 0.9, 0.06, LX.materials.carbonTop(), 0.01, 2);
   arm.position.y = 0.45;
   lidArm.add(arm);
   lidArm.position.set(0.55, 0.05, 0);

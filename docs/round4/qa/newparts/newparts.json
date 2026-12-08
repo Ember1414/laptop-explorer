@@ -1,0 +1,281 @@
+{
+  "ids": [
+    "port-tb4-l1",
+    "port-tb4-l2",
+    "port-hdmi",
+    "port-usba-l",
+    "port-usba-r",
+    "port-jack",
+    "port-kensington",
+    "fan-rotor-l",
+    "fan-rotor-r",
+    "fin-stack",
+    "heatpipe",
+    "cable-wlan-main",
+    "cable-wlan-aux",
+    "cable-edp",
+    "conn-battery",
+    "cable-speaker"
+  ],
+  "markers": {
+    "port-tb4-l1": {
+      "found": true,
+      "size": [
+        0.09,
+        0.05,
+        0.096
+      ]
+    },
+    "port-tb4-l2": {
+      "found": true,
+      "size": [
+        0.09,
+        0.05,
+        0.096
+      ]
+    },
+    "port-hdmi": {
+      "found": true,
+      "size": [
+        0.09,
+        0.05,
+        0.152
+      ]
+    },
+    "port-usba-l": {
+      "found": true,
+      "size": [
+        0.09,
+        0.05,
+        0.13
+      ]
+    },
+    "port-usba-r": {
+      "found": true,
+      "size": [
+        0.09,
+        0.05,
+        0.13
+      ]
+    },
+    "port-jack": {
+      "found": true,
+      "size": [
+        0.033,
+        0.049,
+        0.05
+      ]
+    },
+    "port-kensington": {
+      "found": true,
+      "size": [
+        0.07,
+        0.033,
+        0.06
+      ]
+    },
+    "fan-rotor-l": {
+      "found": true,
+      "size": [
+        0.494,
+        0.033,
+        0.493
+      ]
+    },
+    "fan-rotor-r": {
+      "found": true,
+      "size": [
+        0.494,
+        0.033,
+        0.493
+      ]
+    },
+    "fin-stack": {
+      "found": true,
+      "size": [
+        1.347,
+        0.123,
+        1.18
+      ]
+    },
+    "heatpipe": {
+      "found": true,
+      "size": [
+        1.208,
+        0.08,
+        0.204
+      ]
+    },
+    "cable-wlan-main": {
+      "found": true,
+      "size": [
+        0.52,
+        0.101,
+        2.173
+      ]
+    },
+    "cable-wlan-aux": {
+      "found": true,
+      "size": [
+        2.12,
+        0.101,
+        2.114
+      ]
+    },
+    "cable-edp": {
+      "found": true,
+      "size": [
+        0.141,
+        0.099,
+        0.351
+      ]
+    },
+    "conn-battery": {
+      "found": true,
+      "size": [
+        0.09,
+        0.033,
+        0.063
+      ]
+    },
+    "cable-speaker": {
+      "found": true,
+      "size": [
+        2.696,
+        0.033,
+        0.338
+      ]
+    }
+  },
+  "details": [
+    {
+      "id": "port-tb4-l1",
+      "stack": "laptop>interior>port-tb4-l1",
+      "meshes": 8,
+      "inst": 1,
+      "hasDiagram": true,
+      "errs": []
+    },
+    {
+      "id": "port-tb4-l2",
+      "stack": "laptop>interior>port-tb4-l2",
+      "meshes": 8,
+      "inst": 1,
+      "hasDiagram": true,
+      "errs": []
+    },
+    {
+      "id": "port-hdmi",
+      "stack": "laptop>interior>port-hdmi",
+      "meshes": 4,
+      "inst": 1,
+      "hasDiagram": true,
+      "errs": []
+    },
+    {
+      "id": "port-usba-l",
+      "stack": "laptop>interior>port-usba-l",
+      "meshes": 4,
+      "inst": 1,
+      "hasDiagram": true,
+      "errs": []
+    },
+    {
+      "id": "port-usba-r",
+      "stack": "laptop>interior>port-usba-r",
+      "meshes": 4,
+      "inst": 1,
+      "hasDiagram": true,
+      "errs": []
+    },
+    {
+      "id": "port-jack",
+      "stack": "laptop>interior>port-jack",
+      "meshes": 8,
+      "inst": 0,
+      "hasDiagram": true,
+      "errs": []
+    },
+    {
+      "id": "port-kensington",
+      "stack": "laptop>interior>port-kensington",
+      "meshes": 5,
+      "inst": 0,
+      "hasDiagram": true,
+      "errs": []
+    },
+    {
+      "id": "fan-rotor-l",
+      "stack": "laptop>interior>fan-rotor-l",
+      "meshes": 3,
+      "inst": 1,
+      "hasDiagram": true,
+      "errs": []
+    },
+    {
+      "id": "fan-rotor-r",
+      "stack": "laptop>interior>fan-rotor-r",
+      "meshes": 3,
+      "inst": 1,
+      "hasDiagram": true,
+      "errs": []
+    },
+    {
+      "id": "fin-stack",
+      "stack": "laptop>interior>fin-stack",
+      "meshes": 3,
+      "inst": 1,
+      "hasDiagram": true,
+      "errs": []
+    },
+    {
+      "id": "heatpipe",
+      "stack": "laptop>interior>heatpipe",
+      "meshes": 5,
+      "inst": 0,
+      "hasDiagram": true,
+      "errs": []
+    },
+    {
+      "id": "cable-wlan-main",
+      "stack": "laptop>interior>cable-wlan-main",
+      "meshes": 5,
+      "inst": 0,
+      "hasDiagram": true,
+      "errs": []
+    },
+    {
+      "id": "cable-wlan-aux",
+      "stack": "laptop>interior>cable-wlan-aux",
+      "meshes": 5,
+      "inst": 0,
+      "hasDiagram": true,
+      "errs": []
+    },
+    {
+      "id": "cable-edp",
+      "stack": "laptop>interior>cable-edp",
+      "meshes": 4,
+      "inst": 0,
+      "hasDiagram": true,
+      "errs": []
+    },
+    {
+      "id": "conn-battery",
+      "stack": "laptop>interior>conn-battery",
+      "meshes": 4,
+      "inst": 1,
+      "hasDiagram": true,
+      "errs": []
+    },
+    {
+      "id": "cable-speaker",
+      "stack": "laptop>interior>cable-speaker",
+      "meshes": 4,
+      "inst": 0,
+      "hasDiagram": true,
+      "errs": []
+    }
+  ],
+  "errs": []
+}

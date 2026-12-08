@@ -1,0 +1,568 @@
+{
+ "total": 56,
+ "pass": 56,
+ "fail": [],
+ "pageErrors": [],
+ "results": [
+  {
+   "parent": "laptop",
+   "child": "charger",
+   "label": "电源适配器",
+   "clicked": true,
+   "ok": true,
+   "note": "",
+   "stackAfter": "laptop>charger",
+   "newErrs": 0
+  },
+  {
+   "parent": "laptop",
+   "child": "keyboard",
+   "label": "键盘",
+   "clicked": true,
+   "ok": true,
+   "note": "",
+   "stackAfter": "laptop>keyboard",
+   "newErrs": 0
+  },
+  {
+   "parent": "keyboard",
+   "child": "keyswitch",
+   "label": "单个按键",
+   "clicked": true,
+   "ok": true,
+   "note": "",
+   "stackAfter": "laptop>keyboard>keyswitch",
+   "newErrs": 0
+  },
+  {
+   "parent": "laptop",
+   "child": "touchpad",
+   "label": "触控板",
+   "clicked": true,
+   "ok": true,
+   "note": "",
+   "stackAfter": "laptop>touchpad",
+   "newErrs": 0
+  },
+  {
+   "parent": "laptop",
+   "child": "camera",
+   "label": "摄像头模组",
+   "clicked": true,
+   "ok": true,
+   "note": "",
+   "stackAfter": "laptop>camera",
+   "newErrs": 0
+  },
+  {
+   "parent": "laptop",
+   "child": "screen",
+   "label": "显示屏(工作原理)",
+   "clicked": true,
+   "ok": true,
+   "note": "",
+   "stackAfter": "laptop>screen",
+   "newErrs": 0
+  },
+  {
+   "parent": "laptop",
+   "child": "mouse",
+   "label": "鼠标(光学定位原理)",
+   "clicked": true,
+   "ok": true,
+   "note": "",
+   "stackAfter": "laptop>mouse",
+   "newErrs": 0
+  },
+  {
+   "parent": "laptop",
+   "child": "hinge",
+   "label": "转轴(悬停结构)",
+   "clicked": true,
+   "ok": true,
+   "note": "",
+   "stackAfter": "laptop>hinge",
+   "newErrs": 0
+  },
+  {
+   "parent": "laptop",
+   "child": "interior",
+   "label": "主机内部",
+   "clicked": true,
+   "ok": true,
+   "note": "",
+   "stackAfter": "laptop>interior",
+   "newErrs": 0
+  },
+  {
+   "parent": "interior",
+   "child": "motherboard",
+   "label": "主板",
+   "clicked": true,
+   "ok": true,
+   "note": "",
+   "stackAfter": "laptop>interior>motherboard",
+   "newErrs": 0
+  },
+  {
+   "parent": "motherboard",
+   "child": "vrm",
+   "label": "VRM 供电模块",
+   "clicked": true,
+   "ok": true,
+   "note": "",
+   "stackAfter": "laptop>interior>motherboard>vrm",
+   "newErrs": 0
+  },
+  {
+   "parent": "motherboard",
+   "child": "gpu",
+   "label": "GPU(集成显卡)",
+   "clicked": true,
+   "ok": true,
+   "note": "",
+   "stackAfter": "laptop>interior>motherboard>gpu",
+   "newErrs": 0
+  },
+  {
+   "parent": "gpu",
+   "child": "raster",
+   "label": "光栅化管线",
+   "clicked": true,
+   "ok": true,
+   "note": "",
+   "stackAfter": "laptop>interior>motherboard>gpu>raster",
+   "newErrs": 0
+  },
+  {
+   "parent": "gpu",
+   "child": "display",
+   "label": "显示屏面板",
+   "clicked": true,
+   "ok": true,
+   "note": "",
+   "stackAfter": "laptop>interior>motherboard>gpu>display",
+   "newErrs": 0
+  },
+  {
+   "parent": "motherboard",
+   "child": "rom",
+   "label": "BIOS 芯片(ROM)",
+   "clicked": true,
+   "ok": true,
+   "note": "",
+   "stackAfter": "laptop>interior>motherboard>rom",
+   "newErrs": 0
+  },
+  {
+   "parent": "motherboard",
+   "child": "chipset",
+   "label": "芯片组 / 平台 I/O",
+   "clicked": true,
+   "ok": true,
+   "note": "",
+   "stackAfter": "laptop>interior>motherboard>chipset",
+   "newErrs": 0
+  },
+  {
+   "parent": "motherboard",
+   "child": "wifi",
+   "label": "无线网卡",
+   "clicked": true,
+   "ok": true,
+   "note": "",
+   "stackAfter": "laptop>interior>motherboard>wifi",
+   "newErrs": 0
+  },
+  {
+   "parent": "motherboard",
+   "child": "codec",
+   "label": "音频编解码芯片",
+   "clicked": true,
+   "ok": true,
+   "note": "",
+   "stackAfter": "laptop>interior>motherboard>codec",
+   "newErrs": 0
+  },
+  {
+   "parent": "motherboard",
+   "child": "cpu",
+   "label": "CPU(处理器)",
+   "clicked": true,
+   "ok": true,
+   "note": "",
+   "stackAfter": "laptop>interior>motherboard>cpu",
+   "newErrs": 0
+  },
+  {
+   "parent": "cpu",
+   "child": "pipeline",
+   "label": "流水线(芯片内部)",
+   "clicked": true,
+   "ok": true,
+   "note": "",
+   "stackAfter": "laptop>interior>motherboard>cpu>pipeline",
+   "newErrs": 0
+  },
+  {
+   "parent": "pipeline",
+   "child": "alu",
+   "label": "ALU(全加器)",
+   "clicked": true,
+   "ok": true,
+   "note": "",
+   "stackAfter": "laptop>interior>motherboard>cpu>pipeline>alu",
+   "newErrs": 0
+  },
+  {
+   "parent": "alu",
+   "child": "transistor",
+   "label": "晶体管(MOS 与 PN)",
+   "clicked": true,
+   "ok": true,
+   "note": "",
+   "stackAfter": "laptop>interior>motherboard>cpu>pipeline>alu>transistor",
+   "newErrs": 0
+  },
+  {
+   "parent": "transistor",
+   "child": "vacuumtube",
+   "label": "电子管(对照)",
+   "clicked": true,
+   "ok": true,
+   "note": "",
+   "stackAfter": "laptop>interior>motherboard>cpu>pipeline>alu>transistor>vacuumtube",
+   "newErrs": 0
+  },
+  {
+   "parent": "pipeline",
+   "child": "registers",
+   "label": "寄存器组",
+   "clicked": true,
+   "ok": true,
+   "note": "",
+   "stackAfter": "laptop>interior>motherboard>cpu>pipeline>registers",
+   "newErrs": 0
+  },
+  {
+   "parent": "pipeline",
+   "child": "cache",
+   "label": "缓存(命中/未命中)",
+   "clicked": true,
+   "ok": true,
+   "note": "",
+   "stackAfter": "laptop>interior>motherboard>cpu>pipeline>cache",
+   "newErrs": 0
+  },
+  {
+   "parent": "motherboard",
+   "child": "memory",
+   "label": "板载内存(LPDDR)",
+   "clicked": true,
+   "ok": true,
+   "note": "",
+   "stackAfter": "laptop>interior>motherboard>memory",
+   "newErrs": 0
+  },
+  {
+   "parent": "memory",
+   "child": "ramarray",
+   "label": "存储单元阵列",
+   "clicked": true,
+   "ok": true,
+   "note": "",
+   "stackAfter": "laptop>interior>motherboard>memory>ramarray",
+   "newErrs": 0
+  },
+  {
+   "parent": "ramarray",
+   "child": "cell",
+   "label": "存储单元(1T1C)",
+   "clicked": true,
+   "ok": true,
+   "note": "",
+   "stackAfter": "laptop>interior>motherboard>memory>ramarray>cell",
+   "newErrs": 0
+  },
+  {
+   "parent": "motherboard",
+   "child": "pmic",
+   "label": "PMIC(电源时序)",
+   "clicked": true,
+   "ok": true,
+   "note": "",
+   "stackAfter": "laptop>interior>motherboard>pmic",
+   "newErrs": 0
+  },
+  {
+   "parent": "motherboard",
+   "child": "clocktree",
+   "label": "时钟树(晶振与 PLL)",
+   "clicked": true,
+   "ok": true,
+   "note": "",
+   "stackAfter": "laptop>interior>motherboard>clocktree",
+   "newErrs": 0
+  },
+  {
+   "parent": "motherboard",
+   "child": "ecmatrix",
+   "label": "EC 与键盘矩阵",
+   "clicked": true,
+   "ok": true,
+   "note": "",
+   "stackAfter": "laptop>interior>motherboard>ecmatrix",
+   "newErrs": 0
+  },
+  {
+   "parent": "motherboard",
+   "child": "chargeric",
+   "label": "充电 IC(CC/CV)",
+   "clicked": true,
+   "ok": true,
+   "note": "",
+   "stackAfter": "laptop>interior>motherboard>chargeric",
+   "newErrs": 0
+  },
+  {
+   "parent": "motherboard",
+   "child": "hallsensor",
+   "label": "霍尔传感器(合盖检测)",
+   "clicked": true,
+   "ok": true,
+   "note": "",
+   "stackAfter": "laptop>interior>motherboard>hallsensor",
+   "newErrs": 0
+  },
+  {
+   "parent": "interior",
+   "child": "battery",
+   "label": "电池",
+   "clicked": true,
+   "ok": true,
+   "note": "",
+   "stackAfter": "laptop>interior>battery",
+   "newErrs": 0
+  },
+  {
+   "parent": "battery",
+   "child": "batterycore",
+   "label": "卷芯内部(jelly roll)",
+   "clicked": true,
+   "ok": true,
+   "note": "",
+   "stackAfter": "laptop>interior>battery>batterycore",
+   "newErrs": 0
+  },
+  {
+   "parent": "interior",
+   "child": "cooling",
+   "label": "风扇与热管",
+   "clicked": true,
+   "ok": true,
+   "note": "",
+   "stackAfter": "laptop>interior>cooling",
+   "newErrs": 0
+  },
+  {
+   "parent": "interior",
+   "child": "speaker",
+   "label": "扬声器",
+   "clicked": true,
+   "ok": true,
+   "note": "",
+   "stackAfter": "laptop>interior>speaker",
+   "newErrs": 0
+  },
+  {
+   "parent": "speaker",
+   "child": "speakerdetail",
+   "label": "扬声器单元(音圈与振膜)",
+   "clicked": true,
+   "ok": true,
+   "note": "",
+   "stackAfter": "laptop>interior>speaker>speakerdetail",
+   "newErrs": 0
+  },
+  {
+   "parent": "interior",
+   "child": "m2",
+   "label": "M.2 固态硬盘",
+   "clicked": true,
+   "ok": true,
+   "note": "",
+   "stackAfter": "laptop>interior>m2",
+   "newErrs": 0
+  },
+  {
+   "parent": "m2",
+   "child": "nand",
+   "label": "NAND 颗粒(页与块)",
+   "clicked": true,
+   "ok": true,
+   "note": "",
+   "stackAfter": "laptop>interior>m2>nand",
+   "newErrs": 0
+  },
+  {
+   "parent": "interior",
+   "child": "port-tb4-l1",
+   "label": "左侧 USB-C/TB4 插座 #1",
+   "clicked": true,
+   "ok": true,
+   "note": "",
+   "stackAfter": "laptop>interior>port-tb4-l1",
+   "newErrs": 0
+  },
+  {
+   "parent": "interior",
+   "child": "port-tb4-l2",
+   "label": "左侧 USB-C/TB4 插座 #2",
+   "clicked": true,
+   "ok": true,
+   "note": "",
+   "stackAfter": "laptop>interior>port-tb4-l2",
+   "newErrs": 0
+  },
+  {
+   "parent": "interior",
+   "child": "port-hdmi",
+   "label": "HDMI 插座",
+   "clicked": true,
+   "ok": true,
+   "note": "",
+   "stackAfter": "laptop>interior>port-hdmi",
+   "newErrs": 0
+  },
+  {
+   "parent": "interior",
+   "child": "port-usba-l",
+   "label": "左侧 USB-A 插座(Always-on)",
+   "clicked": true,
+   "ok": true,
+   "note": "",
+   "stackAfter": "laptop>interior>port-usba-l",
+   "newErrs": 0
+  },
+  {
+   "parent": "interior",
+   "child": "port-usba-r",
+   "label": "右侧 USB-A 插座",
+   "clicked": true,
+   "ok": true,
+   "note": "",
+   "stackAfter": "laptop>interior>port-usba-r",
+   "newErrs": 0
+  },
+  {
+   "parent": "interior",
+   "child": "port-jack",
+   "label": "3.5mm 耳麦组合插座",
+   "clicked": true,
+   "ok": true,
+   "note": "",
+   "stackAfter": "laptop>interior>port-jack",
+   "newErrs": 0
+  },
+  {
+   "parent": "interior",
+   "child": "port-kensington",
+   "label": "Kensington nano 锁孔",
+   "clicked": true,
+   "ok": true,
+   "note": "",
+   "stackAfter": "laptop>interior>port-kensington",
+   "newErrs": 0
+  },
+  {
+   "parent": "interior",
+   "child": "fan-rotor-l",
+   "label": "左离心风扇转子/叶轮",
+   "clicked": true,
+   "ok": true,
+   "note": "",
+   "stackAfter": "laptop>interior>fan-rotor-l",
+   "newErrs": 0
+  },
+  {
+   "parent": "interior",
+   "child": "fan-rotor-r",
+   "label": "右离心风扇转子/叶轮",
+   "clicked": true,
+   "ok": true,
+   "note": "",
+   "stackAfter": "laptop>interior>fan-rotor-r",
+   "newErrs": 0
+  },
+  {
+   "parent": "interior",
+   "child": "fin-stack",
+   "label": "散热鳍片组",
+   "clicked": true,
+   "ok": true,
+   "note": "",
+   "stackAfter": "laptop>interior>fin-stack",
+   "newErrs": 0
+  },
+  {
+   "parent": "interior",
+   "child": "heatpipe",
+   "label": "热管与冷头",
+   "clicked": true,
+   "ok": true,
+   "note": "",
+   "stackAfter": "laptop>interior>heatpipe",
+   "newErrs": 0
+  },
+  {
+   "parent": "interior",
+   "child": "cable-wlan-main",
+   "label": "WLAN 主天线同轴线",
+   "clicked": true,
+   "ok": true,
+   "note": "",
+   "stackAfter": "laptop>interior>cable-wlan-main",
+   "newErrs": 0
+  },
+  {
+   "parent": "interior",
+   "child": "cable-wlan-aux",
+   "label": "WLAN 辅天线同轴线",
+   "clicked": true,
+   "ok": true,
+   "note": "",
+   "stackAfter": "laptop>interior>cable-wlan-aux",
+   "newErrs": 0
+  },
+  {
+   "parent": "interior",
+   "child": "cable-edp",
+   "label": "eDP 屏幕排线",
+   "clicked": true,
+   "ok": true,
+   "note": "",
+   "stackAfter": "laptop>interior>cable-edp",
+   "newErrs": 0
+  },
+  {
+   "parent": "interior",
+   "child": "conn-battery",
+   "label": "电池连接器",
+   "clicked": true,
+   "ok": true,
+   "note": "",
+   "stackAfter": "laptop>interior>conn-battery",
+   "newErrs": 0
+  },
+  {
+   "parent": "interior",
+   "child": "cable-speaker",
+   "label": "扬声器线束",
+   "clicked": true,
+   "ok": true,
+   "note": "",
+   "stackAfter": "laptop>interior>cable-speaker",
+   "newErrs": 0
+  }
+ ]
+}

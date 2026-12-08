@@ -1,0 +1,133 @@
+{
+  "date": "2026-10-25",
+  "environment": "Headless Chromium, SwiftShader software rendering; functional audit only, no hardware performance claims",
+  "checks": [
+    {
+      "name": "Panel collapse button",
+      "before": "ui",
+      "after": "ui",
+      "changesState": false
+    },
+    {
+      "name": "Quality levels at device DPR 1",
+      "values": [
+        {
+          "index": 0,
+          "dpr": 1,
+          "label": "⚡ 画质:高"
+        },
+        {
+          "index": 1,
+          "dpr": 1.5,
+          "label": "⚡ 画质:中"
+        },
+        {
+          "index": 2,
+          "dpr": 1.25,
+          "label": "⚡ 画质:低"
+        }
+      ]
+    },
+    {
+      "name": "Node build and UI: screen",
+      "current": "screen",
+      "api": [
+        "setHz"
+      ],
+      "visiblePanels": [],
+      "errors": [],
+      "proxyCount": 0
+    },
+    {
+      "name": "Next sibling from screen using ArrowRight",
+      "expected": "mouse",
+      "actual": "screen"
+    },
+    {
+      "name": "Node build and UI: alu",
+      "current": "alu",
+      "api": [
+        "toggle"
+      ],
+      "visiblePanels": [
+        {
+          "id": "alu-panel",
+          "node": "alu"
+        }
+      ],
+      "errors": [],
+      "proxyCount": 1
+    },
+    {
+      "name": "Node build and UI: ramarray",
+      "current": "ramarray",
+      "api": [
+        "select",
+        "random",
+        "status"
+      ],
+      "visiblePanels": [
+        {
+          "id": "ramarray-panel",
+          "node": "ramarray"
+        }
+      ],
+      "errors": [],
+      "proxyCount": 1
+    },
+    {
+      "name": "Node build and UI: interior",
+      "current": "interior",
+      "api": [],
+      "visiblePanels": [
+        {
+          "id": "teardown-panel",
+          "node": "interior"
+        }
+      ],
+      "errors": [],
+      "proxyCount": 6
+    },
+    {
+      "name": "Node interior",
+      "error": "page.screenshot: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - taking page screenshot\u001b[22m\n\u001b[2m  - waiting for fonts to load...\u001b[22m\n\u001b[2m  - fonts loaded\u001b[22m\n"
+    },
+    {
+      "name": "Node build and UI: motherboard",
+      "current": "motherboard",
+      "api": [],
+      "visiblePanels": [],
+      "errors": [],
+      "proxyCount": 7
+    },
+    {
+      "name": "Node build and UI: keyswitch",
+      "current": "keyswitch",
+      "api": [],
+      "visiblePanels": [
+        {
+          "id": "keyswitch-panel",
+          "node": "keyswitch"
+        }
+      ],
+      "errors": [],
+      "proxyCount": 0
+    }
+  ],
+  "screenshots": [
+    "current-laptop-desktop.png",
+    "current-screen.png",
+    "current-alu.png",
+    "current-ramarray.png",
+    "current-motherboard.png",
+    "current-keyswitch.png"
+  ],
+  "auditStatus": "Partial functional audit; six desktop node builds inspected, full functionality not verified",
+  "limitations": [
+    "Headless Chromium with SwiftShader; no hardware performance measurements.",
+    "Interior screenshot timed out; node and UI state recorded before the timeout.",
+    "Independent mobile page DOMContentLoaded timed out at 30000 ms; no mobile pass claimed.",
+    "Root screenshot captured during initial opening animation; not a stable final-pose reference.",
+    "Node build and visible-panel checks do not imply that every module command was tested."
+  ]
+}

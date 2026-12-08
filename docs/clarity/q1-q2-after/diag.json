@@ -1,0 +1,56 @@
+{
+  "composer": {
+    "pr": 1.5,
+    "rt1": [
+      2160,
+      1350
+    ],
+    "samples": 4
+  },
+  "css": [
+    1440,
+    900
+  ],
+  "drawingBuffer": [
+    2160,
+    1350
+  ],
+  "flags": {
+    "bloom": true,
+    "fxaa": false,
+    "ssao": false,
+    "vignette": true
+  },
+  "fps": 165,
+  "maxTexDim": 4096,
+  "mode": "manual",
+  "passes": [
+    {
+      "enabled": true,
+      "name": "RenderPass"
+    },
+    {
+      "enabled": false,
+      "name": "SSAOPass"
+    },
+    {
+      "enabled": true,
+      "name": "UnrealBloomPass"
+    },
+    {
+      "enabled": true,
+      "name": "ShaderPass"
+    },
+    {
+      "enabled": true,
+      "name": "ShaderPass"
+    }
+  ],
+  "r": 1.5,
+  "ssaoBeauty": [
+    2160,
+    1350
+  ],
+  "sysDPR": 1,
+  "tier": "高清"
+}

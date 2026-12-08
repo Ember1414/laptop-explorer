@@ -14,63 +14,100 @@ LX.models.battery = {};
 
 const MBA = LX.materials;
 
-/* ---------- 层 1:软包电芯封装 ---------- */
+/* ---------- 层 1:软包电芯封装(F1 尺寸骨架:230×70mm 槽位,57Wh) ---------- */
 LX.models.battery.package = function () {
   const g = new THREE.Group();
+  // E:真机软包电芯之间只留 0.5mm 缝(旧值 5mm,看着像四个独立盒子)
+  const PITCH = 0.545;
+  const cellX = (i) => (i - 1.5) * PITCH;
   for (let i = 0; i < 4; i++) {
     const cellG = new THREE.Group();
-    const cell = LX.geo.rbox(0.5, 0.075, 1.05, MBA.pouch(), 0.02, 2); // 哑光银软包
-    cell.position.set((i - 1.5) * 0.55, 0.0375, 0);
-    const label = LX.geo.rbox(0.3, 0.006, 0.5, MBA.mat(0x8a8f98, { metalness: 0.4, roughness: 0.55, roughnessMap: LX.textures.grain() }), 0.003, 1);
-    label.position.set((i - 1.5) * 0.55, 0.079, 0.1);
+    const cell = LX.geo.rbox(0.535, 0.055, 0.66, MBA.pouch(), 0.015, 2); // 哑光银软包
+    cell.position.set(cellX(i), 0.0275, 0);
+    /* 封边不再单独做"四条法兰"。
+     * 原因:这 16 条细长条在合盖状态下会透过底盖显示成一圈白色虚线网格
+     * (同一深度下被后画的多边形覆盖,只在这类极薄平面上出现),
+     * 既不是真实结构也不是可修的可见细节。电芯之间的 1mm 缝 + 两道黑胶带
+     * 已经足够读作"四节软包并联"。 */
     // 极耳(铝 tab,顶部伸出)
     const tab = LX.geo.rbox(0.06, 0.004, 0.1, MBA.mat(0xc9a227, { metalness: 0.9, roughness: 0.3 }), 0, 1);
-    tab.position.set((i - 1.5) * 0.55, 0.081, -0.32);
-    // 排气阀(封口小点)
-    const vent = LX.geo.cyl(0.014, 0.004, MBA.mat(0x565d68, { metalness: 0.7, roughness: 0.35 }), 10);
-    vent.position.set((i - 1.5) * 0.55, 0.08, -0.44);
-    cellG.add(cell, label, tab, vent);
+    tab.position.set(cellX(i), 0.059, -0.24);
+    cellG.add(cell, tab);
     if (i === 0) cellG.name = 'batterycore'; // 第一节电芯 = 卷芯子节点入口
     g.add(cellG);
   }
+
+  // E:固定胶带(两道黑胶带横跨整组,真机软包组的标准工艺)
+  const tapeMat = MBA.mat(0x101318, { roughness: 0.88, metalness: 0.05 });
+  for (const tz of [-0.24, 0.22]) {
+    const tape = LX.geo.rbox(2.16, 0.0025, 0.05, tapeMat, 0.0008, 1);
+    tape.position.set(0, 0.0565, tz);
+    g.add(tape);
+  }
+
+  // E:黄色警示贴(贴歪 3° 故意不完美)
+  const warnCv = document.createElement('canvas');
+  warnCv.width = 256; warnCv.height = 160;
+  const wg = warnCv.getContext('2d');
+  wg.fillStyle = '#e8c53a'; wg.fillRect(0, 0, 256, 160);
+  wg.strokeStyle = '#2b2f36'; wg.lineWidth = 6; wg.strokeRect(6, 6, 244, 148);
+  wg.fillStyle = '#2b2f36';
+  wg.font = 'bold 30px "Microsoft YaHei", sans-serif';
+  wg.fillText('禁止拆解', 22, 44);
+  wg.font = '19px "Microsoft YaHei", sans-serif';
+  wg.fillText('勿刺穿 · 勿投入火中', 22, 82);
+  wg.fillText('更换请联系授权服务', 22, 110);
+  wg.font = '15px monospace';
+  wg.fillText('Li-polymer 7.6V 7500mAh', 22, 138); // 57Wh ÷ 7.6V ≈ 7.5Ah
+  const warnTex = new THREE.CanvasTexture(warnCv);
+  warnTex.encoding = THREE.sRGBEncoding;
+  const warn = new THREE.Mesh(new THREE.PlaneGeometry(0.2, 0.125),
+    new THREE.MeshStandardMaterial({ map: warnTex, roughness: 0.68, metalness: 0.05 }));
+  warn.rotation.set(-Math.PI / 2, 0, 0.052);
+  warn.position.set(0.36, 0.0575, 0.24);
+  g.add(warn);
   const wire = LX.geo.rbox(0.12, 0.03, 0.08, MBA.mat(0x2b2f36), 0.008, 1);
-  wire.position.set(0.85, 0.03, -0.42);
+  wire.position.set(0.85, 0.028, -0.28);
   g.add(wire);
 
   // 电芯参数标签 + 极性标记(第二节电芯顶面,真机软包印字)
   const labCv = document.createElement('canvas');
   labCv.width = 256; labCv.height = 128;
   const lg = labCv.getContext('2d');
-  lg.fillStyle = '#c8ccd2'; lg.fillRect(0, 0, 256, 128);
-  lg.fillStyle = '#2b2f36';
+  /* 标签底色改深:整片 42×21mm 的浅灰面在维修视角下像一块白塑料板,
+   * 真机软包是黑色外包装 + 白字。改成深底浅字,并缩到 0.30×0.15 贴在一节电芯上。 */
+  lg.fillStyle = '#1d2127'; lg.fillRect(0, 0, 256, 128);
+  lg.strokeStyle = '#3a4048'; lg.lineWidth = 3; lg.strokeRect(1.5, 1.5, 253, 125);
+  lg.fillStyle = '#cfd6de';
   lg.font = 'bold 21px monospace';
-  lg.fillText('LX-Power 56Wh', 12, 30);
+  lg.fillText('57 Wh · Li-polymer', 12, 30);
   lg.font = '16px monospace';
-  lg.fillText('7.6V 7360mAh Li-polymer', 12, 56);
-  lg.fillText('Charge 8.7V max · CE UKCA', 12, 78);
-  for (let i = 0; i < 40; i++) if (Math.random() > 0.45) lg.fillRect(12 + i * 5, 92, 2.5, 26); // 条码
+  lg.fillText('7.6 V · 三相软包组', 12, 56);
+  lg.fillText('复刻模型标签 · 非实物铭牌', 12, 78);
+  const brnd = LX.textures.random(17); // 种子随机:每次构建的条码一致
+  for (let i = 0; i < 40; i++) if (brnd() > 0.45) lg.fillRect(12 + i * 5, 92, 2.5, 26); // 条码
   lg.font = 'bold 30px monospace';
   lg.fillText('+', 224, 40);
   const labTex = new THREE.CanvasTexture(labCv);
   labTex.encoding = THREE.sRGBEncoding;
-  const label = new THREE.Mesh(new THREE.PlaneGeometry(0.42, 0.21),
-    new THREE.MeshStandardMaterial({ map: labTex, roughness: 0.6, metalness: 0.05 }));
-  label.rotation.x = -Math.PI / 2;
-  label.position.set(-0.275, 0.0762, 0.05);
+  const label = new THREE.Mesh(new THREE.PlaneGeometry(0.30, 0.15),
+    new THREE.MeshStandardMaterial({ map: labTex, roughness: 0.66, metalness: 0.04 }));
+  label.rotation.set(-Math.PI / 2, 0, 0.028); // C2:贴歪 1.6°（完美即破绽）
+  label.position.set(-0.275, 0.0568, 0.03);
   g.add(label);
 
   // 保护板(PCM)+ 极耳双引线弯管(真机软包组尾部结构)
   const pcm = LX.geo.rbox(0.16, 0.018, 0.3, MBA.pcb(), 0.004, 1);
-  pcm.position.set(1.12, 0.04, -0.3);
+  pcm.position.set(1.05, 0.03, -0.2);
   const pcmChip = LX.geo.rbox(0.06, 0.012, 0.06, M.chip(), 0.002, 1);
-  pcmChip.position.set(1.16, 0.055, -0.24);
+  pcmChip.position.set(1.09, 0.045, -0.16);
   const wireMatB = new THREE.MeshStandardMaterial({ color: 0x14171c, roughness: 0.6 });
   const mkW = (pts) => new THREE.Mesh(
     new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map((p) => new THREE.Vector3(...p))), 24, 0.008, 8, false),
     wireMatB);
   g.add(pcm, pcmChip,
-    mkW([[0.825, 0.085, -0.32], [0.95, 0.06, -0.36], [1.06, 0.05, -0.34]]),
-    mkW([[0.825, 0.085, -0.28], [0.95, 0.06, -0.26], [1.06, 0.05, -0.28]]),
+    mkW([[0.825, 0.062, -0.22], [0.93, 0.05, -0.26], [1.02, 0.042, -0.24]]),
+    mkW([[0.825, 0.062, -0.18], [0.93, 0.05, -0.18], [1.02, 0.042, -0.18]]),
   );
   return g;
 };
@@ -157,10 +194,13 @@ LX.models.battery.buildCore = function () {
       sp: 0.18 + rnd() * 0.22,
     });
   }
-  let mode = 'charge';          // charge: 正→负 | discharge: 负→正
+  /* M1:充放电方向与电量(SOC)迁入 LX.deviceState——节点切换后
+   * 方向与电量不重置;SOC 由 deviceState 固定步长积分,本 tick 只表现。 */
+  const DS = LX.deviceState;
   const pos = new THREE.Vector3();
 
   g.userData.tick = (dt, t) => {
+    const mode = DS.state.batteryMode;
     const d2 = new THREE.Object3D();
     for (let i = 0; i < N; i++) {
       const pt = parts[i];
@@ -182,16 +222,17 @@ LX.models.battery.buildCore = function () {
       liMesh.setMatrixAt(i, d2.matrix);
     }
     liMesh.instanceMatrix.needsUpdate = true;
+    const soc = Math.round(DS.state.batterySOC * 100);
     const el = document.getElementById('battery-status');
     if (el) el.textContent = mode === 'charge'
-      ? '充电中:锂离子从正极穿过隔膜迁移到负极(石墨层)'
-      : '放电中:锂离子从负极脱嵌,返回正极——电流对外做功';
+      ? `充电中:锂离子从正极穿过隔膜迁移到负极(石墨层)· 电量 ${soc}%`
+      : `放电中:锂离子从负极脱嵌,返回正极——电流对外做功 · 电量 ${soc}%`;
   };
   function rnd2(cur) { return (cur + (Math.random() - 0.5) * 2 + TH_MAX) % TH_MAX; }
 
   g.userData.api = {
-    setMode(m) { mode = m === 'discharge' ? 'discharge' : 'charge'; },
-    get mode() { return mode; },
+    setMode(m) { DS.set('batteryMode', m === 'discharge' ? 'discharge' : 'charge'); },
+    get mode() { return DS.state.batteryMode; },
   };
   return g;
 };

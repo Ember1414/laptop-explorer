@@ -226,7 +226,8 @@ LX.models.raster.build = function () {
     const fill3 = Math.min(Math.max((tc - 9) / (PER * 0.85), 0), 1);
     const lit = Math.floor(fill3 * GX * GY);
     for (let k2 = 0; k2 < GX * GY; k2++) {
-      litColor.copy(k2 < lit ? litCell : idleColor);
+      // 修复:idleColor 未定义 → 每帧 TICK 报错、光栅化阶段不亮
+      litColor.copy(k2 < lit ? litCell : darkCell);
       grid.setColorAt(k2, litColor);
     }
     grid.instanceColor.needsUpdate = true;

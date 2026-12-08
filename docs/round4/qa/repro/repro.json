@@ -1,0 +1,813 @@
+{
+  "env": {
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.8078.4 Safari/537.36",
+    "vw": 1440,
+    "vh": 900,
+    "dpr": 1,
+    "webgl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+  },
+  "sceneTree": [
+    {
+      "id": "laptop",
+      "label": "笔记本电脑",
+      "kids": 8
+    },
+    {
+      "id": "charger",
+      "label": "电源适配器",
+      "depth": null,
+      "kids": 0
+    },
+    {
+      "id": "keyboard",
+      "label": "键盘",
+      "depth": null,
+      "kids": 1
+    },
+    {
+      "id": "keyswitch",
+      "label": "单个按键",
+      "depth": null,
+      "kids": 0
+    },
+    {
+      "id": "touchpad",
+      "label": "触控板",
+      "depth": null,
+      "kids": 0
+    },
+    {
+      "id": "camera",
+      "label": "摄像头模组",
+      "depth": null,
+      "kids": 0
+    },
+    {
+      "id": "screen",
+      "label": "显示屏(工作原理)",
+      "depth": null,
+      "kids": 0
+    },
+    {
+      "id": "mouse",
+      "label": "鼠标(光学定位原理)",
+      "depth": null,
+      "kids": 0
+    },
+    {
+      "id": "hinge",
+      "label": "转轴(悬停结构)",
+      "depth": null,
+      "kids": 0
+    },
+    {
+      "id": "interior",
+      "label": "主机内部",
+      "depth": null,
+      "kids": 5
+    },
+    {
+      "id": "motherboard",
+      "label": "主板",
+      "depth": null,
+      "kids": 13
+    },
+    {
+      "id": "vrm",
+      "label": "VRM 供电模块",
+      "depth": null,
+      "kids": 0
+    },
+    {
+      "id": "gpu",
+      "label": "GPU(集成显卡)",
+      "depth": null,
+      "kids": 2
+    },
+    {
+      "id": "raster",
+      "label": "光栅化管线",
+      "depth": null,
+      "kids": 0
+    },
+    {
+      "id": "display",
+      "label": "显示屏面板",
+      "depth": null,
+      "kids": 0
+    },
+    {
+      "id": "rom",
+      "label": "BIOS 芯片(ROM)",
+      "depth": null,
+      "kids": 0
+    },
+    {
+      "id": "chipset",
+      "label": "芯片组 / 平台 I/O",
+      "depth": null,
+      "kids": 0
+    },
+    {
+      "id": "wifi",
+      "label": "无线网卡",
+      "depth": null,
+      "kids": 0
+    },
+    {
+      "id": "codec",
+      "label": "音频编解码芯片",
+      "depth": null,
+      "kids": 0
+    },
+    {
+      "id": "cpu",
+      "label": "CPU(处理器)",
+      "depth": null,
+      "kids": 1
+    },
+    {
+      "id": "pipeline",
+      "label": "流水线(芯片内部)",
+      "depth": null,
+      "kids": 3
+    },
+    {
+      "id": "alu",
+      "label": "ALU(全加器)",
+      "depth": null,
+      "kids": 1
+    },
+    {
+      "id": "transistor",
+      "label": "晶体管(MOS 与 PN)",
+      "depth": null,
+      "kids": 1
+    },
+    {
+      "id": "vacuumtube",
+      "label": "电子管(对照)",
+      "depth": null,
+      "kids": 0
+    },
+    {
+      "id": "registers",
+      "label": "寄存器组",
+      "depth": null,
+      "kids": 0
+    },
+    {
+      "id": "cache",
+      "label": "缓存(命中/未命中)",
+      "depth": null,
+      "kids": 0
+    },
+    {
+      "id": "memory",
+      "label": "板载内存(LPDDR)",
+      "depth": null,
+      "kids": 1
+    },
+    {
+      "id": "ramarray",
+      "label": "存储单元阵列",
+      "depth": null,
+      "kids": 1
+    },
+    {
+      "id": "cell",
+      "label": "存储单元(1T1C)",
+      "depth": null,
+      "kids": 0
+    },
+    {
+      "id": "pmic",
+      "label": "PMIC(电源时序)",
+      "depth": null,
+      "kids": 0
+    },
+    {
+      "id": "clocktree",
+      "label": "时钟树(晶振与 PLL)",
+      "depth": null,
+      "kids": 0
+    },
+    {
+      "id": "ecmatrix",
+      "label": "EC 与键盘矩阵",
+      "depth": null,
+      "kids": 0
+    },
+    {
+      "id": "chargeric",
+      "label": "充电 IC(CC/CV)",
+      "depth": null,
+      "kids": 0
+    },
+    {
+      "id": "hallsensor",
+      "label": "霍尔传感器(合盖检测)",
+      "depth": null,
+      "kids": 0
+    },
+    {
+      "id": "battery",
+      "label": "电池",
+      "depth": null,
+      "kids": 1
+    },
+    {
+      "id": "batterycore",
+      "label": "卷芯内部(jelly roll)",
+      "depth": null,
+      "kids": 0
+    },
+    {
+      "id": "cooling",
+      "label": "风扇与热管",
+      "depth": null,
+      "kids": 0
+    },
+    {
+      "id": "speaker",
+      "label": "扬声器",
+      "depth": null,
+      "kids": 1
+    },
+    {
+      "id": "speakerdetail",
+      "label": "扬声器单元(音圈与振膜)",
+      "depth": null,
+      "kids": 0
+    },
+    {
+      "id": "m2",
+      "label": "M.2 固态硬盘",
+      "depth": null,
+      "kids": 1
+    },
+    {
+      "id": "nand",
+      "label": "NAND 颗粒(页与块)",
+      "depth": null,
+      "kids": 0
+    }
+  ],
+  "interior": {
+    "parts": [
+      {
+        "name": "motherboard",
+        "min": [
+          -1.56,
+          0.121,
+          -1.13
+        ],
+        "max": [
+          1.56,
+          0.236,
+          0.15
+        ]
+      },
+      {
+        "name": "battery",
+        "min": [
+          -0.98,
+          0.093,
+          0.31
+        ],
+        "max": [
+          1.235,
+          0.163,
+          0.99
+        ]
+      },
+      {
+        "name": "cooling",
+        "min": [
+          -1.27,
+          0.102,
+          -1.09
+        ],
+        "max": [
+          1.27,
+          0.257,
+          0.15
+        ]
+      },
+      {
+        "name": "speaker",
+        "min": [
+          -1.5,
+          0.122,
+          0.33
+        ],
+        "max": [
+          1.5,
+          0.203,
+          1.03
+        ]
+      }
+    ],
+    "rays": [
+      {
+        "at": "cpu",
+        "x": 0,
+        "z": -0.61,
+        "hits": [
+          {
+            "name": "cooling",
+            "type": "Mesh",
+            "y": 0.25,
+            "dist": 2.75
+          },
+          {
+            "name": "motherboard",
+            "type": "Mesh",
+            "y": 0.2,
+            "dist": 2.8
+          },
+          {
+            "name": "motherboard",
+            "type": "Mesh",
+            "y": 0.187,
+            "dist": 2.813
+          },
+          {
+            "name": "cpu",
+            "type": "Mesh",
+            "y": 0.175,
+            "dist": 2.825
+          },
+          {
+            "name": "pipeline",
+            "type": "Mesh",
+            "y": 0.164,
+            "dist": 2.836
+          },
+          {
+            "name": "cooling",
+            "type": "Mesh",
+            "y": 0.16,
+            "dist": 2.84
+          }
+        ]
+      },
+      {
+        "at": "dram",
+        "x": -0.46,
+        "z": -0.55,
+        "hits": [
+          {
+            "name": "cooling",
+            "type": "Mesh",
+            "y": 0.25,
+            "dist": 2.75
+          },
+          {
+            "name": "motherboard",
+            "type": "Mesh",
+            "y": 0.2,
+            "dist": 2.8
+          },
+          {
+            "name": "motherboard",
+            "type": "Mesh",
+            "y": 0.187,
+            "dist": 2.813
+          },
+          {
+            "name": "motherboard",
+            "type": "Mesh",
+            "y": 0.18,
+            "dist": 2.82
+          },
+          {
+            "name": "m2",
+            "type": "Mesh",
+            "y": 0.179,
+            "dist": 2.821
+          },
+          {
+            "name": "interior-flipped",
+            "type": "Mesh",
+            "y": 0.128,
+            "dist": 2.872
+          }
+        ]
+      },
+      {
+        "at": "m2",
+        "x": 0.62,
+        "z": -0.38,
+        "hits": [
+          {
+            "name": "cooling",
+            "type": "Mesh",
+            "y": 0.25,
+            "dist": 2.75
+          },
+          {
+            "name": "motherboard",
+            "type": "Mesh",
+            "y": 0.2,
+            "dist": 2.8
+          },
+          {
+            "name": "motherboard",
+            "type": "Mesh",
+            "y": 0.187,
+            "dist": 2.813
+          },
+          {
+            "name": "interior-flipped",
+            "type": "Mesh",
+            "y": 0.128,
+            "dist": 2.872
+          }
+        ]
+      },
+      {
+        "at": "battery",
+        "x": -0.15,
+        "z": 0.66,
+        "hits": [
+          {
+            "name": "speaker",
+            "type": "Mesh",
+            "y": 0.203,
+            "dist": 2.797
+          },
+          {
+            "name": "battery",
+            "type": "Mesh",
+            "y": 0.163,
+            "dist": 2.837
+          },
+          {
+            "name": "battery",
+            "type": "Mesh",
+            "y": 0.163,
+            "dist": 2.837
+          },
+          {
+            "name": "interior-flipped",
+            "type": "Mesh",
+            "y": 0.132,
+            "dist": 2.868
+          },
+          {
+            "name": "interior-flipped",
+            "type": "Mesh",
+            "y": 0.128,
+            "dist": 2.872
+          }
+        ]
+      },
+      {
+        "at": "fanL",
+        "x": -1.02,
+        "z": -0.84,
+        "hits": [
+          {
+            "name": "cooling",
+            "type": "Mesh",
+            "y": 0.25,
+            "dist": 2.75
+          },
+          {
+            "name": "motherboard",
+            "type": "Mesh",
+            "y": 0.2,
+            "dist": 2.8
+          },
+          {
+            "name": "cooling",
+            "type": "Mesh",
+            "y": 0.185,
+            "dist": 2.815
+          },
+          {
+            "name": "cooling",
+            "type": "Mesh",
+            "y": 0.168,
+            "dist": 2.832
+          },
+          {
+            "name": "cooling",
+            "type": "Mesh",
+            "y": 0.141,
+            "dist": 2.859
+          },
+          {
+            "name": "interior-flipped",
+            "type": "Mesh",
+            "y": 0.128,
+            "dist": 2.872
+          }
+        ]
+      }
+    ]
+  },
+  "teardown": [
+    {
+      "label": "after-step1",
+      "step": 1,
+      "nan": 0
+    },
+    {
+      "label": "after-step2",
+      "step": 2,
+      "nan": 0
+    },
+    {
+      "label": "after-step3",
+      "step": 3,
+      "nan": 0
+    },
+    {
+      "label": "after-step4",
+      "step": 4,
+      "nan": 0
+    },
+    {
+      "label": "after-reset",
+      "step": 0,
+      "nan": 0
+    }
+  ],
+  "rotation": [
+    {
+      "node": "motherboard",
+      "count": {
+        "meshes": 151,
+        "inst": 46
+      },
+      "samples": [
+        {
+          "ang": 0,
+          "culled": {
+            "culledInst": 0,
+            "totalInst": 46
+          }
+        },
+        {
+          "ang": 60,
+          "culled": {
+            "culledInst": 0,
+            "totalInst": 46
+          }
+        },
+        {
+          "ang": 120,
+          "culled": {
+            "culledInst": 0,
+            "totalInst": 46
+          }
+        },
+        {
+          "ang": 180,
+          "culled": {
+            "culledInst": 0,
+            "totalInst": 46
+          }
+        },
+        {
+          "ang": 240,
+          "culled": {
+            "culledInst": 0,
+            "totalInst": 46
+          }
+        },
+        {
+          "ang": 300,
+          "culled": {
+            "culledInst": 0,
+            "totalInst": 46
+          }
+        },
+        {
+          "ang": 360,
+          "culled": {
+            "culledInst": 0,
+            "totalInst": 46
+          }
+        }
+      ]
+    },
+    {
+      "node": "keyboard",
+      "count": {
+        "meshes": 24,
+        "inst": 11
+      },
+      "samples": [
+        {
+          "ang": 0,
+          "culled": {
+            "culledInst": 0,
+            "totalInst": 11
+          }
+        },
+        {
+          "ang": 60,
+          "culled": {
+            "culledInst": 0,
+            "totalInst": 11
+          }
+        },
+        {
+          "ang": 120,
+          "culled": {
+            "culledInst": 0,
+            "totalInst": 11
+          }
+        },
+        {
+          "ang": 180,
+          "culled": {
+            "culledInst": 0,
+            "totalInst": 11
+          }
+        },
+        {
+          "ang": 240,
+          "culled": {
+            "culledInst": 0,
+            "totalInst": 11
+          }
+        },
+        {
+          "ang": 300,
+          "culled": {
+            "culledInst": 0,
+            "totalInst": 11
+          }
+        },
+        {
+          "ang": 360,
+          "culled": {
+            "culledInst": 0,
+            "totalInst": 11
+          }
+        }
+      ]
+    },
+    {
+      "node": "laptop",
+      "count": {
+        "meshes": 117,
+        "inst": 15
+      },
+      "samples": [
+        {
+          "ang": 0,
+          "culled": {
+            "culledInst": 0,
+            "totalInst": 15
+          }
+        },
+        {
+          "ang": 60,
+          "culled": {
+            "culledInst": 0,
+            "totalInst": 15
+          }
+        },
+        {
+          "ang": 120,
+          "culled": {
+            "culledInst": 0,
+            "totalInst": 15
+          }
+        },
+        {
+          "ang": 180,
+          "culled": {
+            "culledInst": 0,
+            "totalInst": 15
+          }
+        },
+        {
+          "ang": 240,
+          "culled": {
+            "culledInst": 0,
+            "totalInst": 15
+          }
+        },
+        {
+          "ang": 300,
+          "culled": {
+            "culledInst": 0,
+            "totalInst": 15
+          }
+        },
+        {
+          "ang": 360,
+          "culled": {
+            "culledInst": 0,
+            "totalInst": 15
+          }
+        }
+      ]
+    }
+  ],
+  "perf": [
+    {
+      "node": "laptop",
+      "stats": {
+        "node": "laptop",
+        "fps": 4,
+        "calls": 246,
+        "triangles": 93068,
+        "dpr": 1,
+        "post": {
+          "enabled": true,
+          "ssao": false,
+          "bloom": true,
+          "fxaa": false,
+          "vignette": true
+        }
+      }
+    },
+    {
+      "node": "interior",
+      "stats": {
+        "node": "interior",
+        "fps": 4,
+        "calls": 81,
+        "triangles": 10524,
+        "dpr": 1,
+        "post": {
+          "enabled": true,
+          "ssao": false,
+          "bloom": true,
+          "fxaa": false,
+          "vignette": true
+        }
+      }
+    },
+    {
+      "node": "motherboard",
+      "stats": {
+        "node": "motherboard",
+        "fps": 4,
+        "calls": 368,
+        "triangles": 56406,
+        "dpr": 1,
+        "post": {
+          "enabled": true,
+          "ssao": false,
+          "bloom": true,
+          "fxaa": false,
+          "vignette": true
+        }
+      }
+    }
+  ],
+  "existingParts": [
+    "laptop",
+    "charger",
+    "keyboard",
+    "keyswitch",
+    "touchpad",
+    "camera",
+    "screen",
+    "mouse",
+    "hinge",
+    "interior",
+    "motherboard",
+    "vrm",
+    "gpu",
+    "raster",
+    "display",
+    "rom",
+    "chipset",
+    "wifi",
+    "codec",
+    "cpu",
+    "pipeline",
+    "alu",
+    "transistor",
+    "vacuumtube",
+    "registers",
+    "cache",
+    "memory",
+    "ramarray",
+    "cell",
+    "pmic",
+    "clocktree",
+    "ecmatrix",
+    "chargeric",
+    "hallsensor",
+    "battery",
+    "batterycore",
+    "cooling",
+    "speaker",
+    "speakerdetail",
+    "m2",
+    "nand"
+  ],
+  "errs": [],
+  "consoleErrors": [],
+  "wallclock": "2026-10-27T10:53:42.435Z"
+}

@@ -1,0 +1,367 @@
+{
+  "reports": [
+    {
+      "step": "batteryplug",
+      "objName": "conn-battery",
+      "samples": [
+        {
+          "k": 0,
+          "worstPen": 0.0139,
+          "pair": {
+            "vs": "wires",
+            "pen": 0.0139
+          }
+        },
+        {
+          "k": 0.05,
+          "worstPen": 0.0058,
+          "pair": {
+            "vs": "motherboard",
+            "pen": 0.0058
+          }
+        },
+        {
+          "k": 0.1,
+          "worstPen": 0.0168,
+          "pair": {
+            "vs": "motherboard",
+            "pen": 0.0168
+          }
+        },
+        {
+          "k": 0.15,
+          "worstPen": 0.018,
+          "pair": {
+            "vs": "motherboard",
+            "pen": 0.018
+          }
+        },
+        {
+          "k": 0.2,
+          "worstPen": 0.0185,
+          "pair": {
+            "vs": "motherboard",
+            "pen": 0.0185
+          }
+        },
+        {
+          "k": 0.25,
+          "worstPen": 0.02,
+          "pair": {
+            "vs": "motherboard",
+            "pen": 0.02
+          }
+        },
+        {
+          "k": 0.3,
+          "worstPen": 0.02,
+          "pair": {
+            "vs": "motherboard",
+            "pen": 0.02
+          }
+        },
+        {
+          "k": 0.35,
+          "worstPen": 0.02,
+          "pair": {
+            "vs": "motherboard",
+            "pen": 0.02
+          }
+        },
+        {
+          "k": 0.4,
+          "worstPen": 0.02,
+          "pair": {
+            "vs": "motherboard",
+            "pen": 0.02
+          }
+        },
+        {
+          "k": 0.45,
+          "worstPen": 0.02,
+          "pair": {
+            "vs": "motherboard",
+            "pen": 0.02
+          }
+        },
+        {
+          "k": 0.5,
+          "worstPen": 0.02,
+          "pair": {
+            "vs": "motherboard",
+            "pen": 0.02
+          }
+        },
+        {
+          "k": 0.55,
+          "worstPen": 0.02,
+          "pair": {
+            "vs": "motherboard",
+            "pen": 0.02
+          }
+        },
+        {
+          "k": 0.6,
+          "worstPen": 0.02,
+          "pair": {
+            "vs": "motherboard",
+            "pen": 0.02
+          }
+        },
+        {
+          "k": 0.65,
+          "worstPen": 0.02,
+          "pair": {
+            "vs": "motherboard",
+            "pen": 0.02
+          }
+        },
+        {
+          "k": 0.7,
+          "worstPen": 0.02,
+          "pair": {
+            "vs": "motherboard",
+            "pen": 0.02
+          }
+        },
+        {
+          "k": 0.75,
+          "worstPen": 0.02,
+          "pair": {
+            "vs": "motherboard",
+            "pen": 0.02
+          }
+        },
+        {
+          "k": 0.8,
+          "worstPen": 0.02,
+          "pair": {
+            "vs": "motherboard",
+            "pen": 0.02
+          }
+        },
+        {
+          "k": 0.85,
+          "worstPen": 0.02,
+          "pair": {
+            "vs": "motherboard",
+            "pen": 0.02
+          }
+        },
+        {
+          "k": 0.9,
+          "worstPen": 0.02,
+          "pair": {
+            "vs": "motherboard",
+            "pen": 0.02
+          }
+        },
+        {
+          "k": 0.95,
+          "worstPen": 0.02,
+          "pair": {
+            "vs": "motherboard",
+            "pen": 0.02
+          }
+        },
+        {
+          "k": 1,
+          "worstPen": 0.02,
+          "pair": {
+            "vs": "motherboard",
+            "pen": 0.02
+          }
+        }
+      ]
+    },
+    {
+      "step": "cooling",
+      "objName": "cooling",
+      "samples": [
+        {
+          "k": 0,
+          "worstPen": 0.0389,
+          "pair": {
+            "vs": "motherboard",
+            "pen": 0.0389
+          }
+        }
+      ]
+    },
+    {
+      "step": "ssd",
+      "objName": "m2-ssd",
+      "samples": [
+        {
+          "k": 0,
+          "worstPen": 0.0255,
+          "pair": {
+            "vs": "vrm",
+            "pen": 0.0255
+          }
+        },
+        {
+          "k": 0.05,
+          "worstPen": 0.032,
+          "pair": {
+            "vs": "vrm",
+            "pen": 0.032
+          }
+        },
+        {
+          "k": 0.1,
+          "worstPen": 0.02,
+          "pair": {
+            "vs": "motherboard",
+            "pen": 0.02
+          }
+        },
+        {
+          "k": 0.15,
+          "worstPen": 0.0137,
+          "pair": {
+            "vs": "motherboard",
+            "pen": 0.0137
+          }
+        },
+        {
+          "k": 0.2,
+          "worstPen": 0.014,
+          "pair": {
+            "vs": "motherboard",
+            "pen": 0.014
+          }
+        },
+        {
+          "k": 0.25,
+          "worstPen": 0.014,
+          "pair": {
+            "vs": "m2",
+            "pen": 0.014
+          }
+        },
+        {
+          "k": 0.3,
+          "worstPen": 0.018,
+          "pair": {
+            "vs": "m2",
+            "pen": 0.018
+          }
+        },
+        {
+          "k": 0.35,
+          "worstPen": 0.018,
+          "pair": {
+            "vs": "m2",
+            "pen": 0.018
+          }
+        },
+        {
+          "k": 0.4,
+          "worstPen": 0.018,
+          "pair": {
+            "vs": "m2",
+            "pen": 0.018
+          }
+        },
+        {
+          "k": 0.45,
+          "worstPen": 0.018,
+          "pair": {
+            "vs": "m2",
+            "pen": 0.018
+          }
+        },
+        {
+          "k": 0.5,
+          "worstPen": 0.018,
+          "pair": {
+            "vs": "m2",
+            "pen": 0.018
+          }
+        },
+        {
+          "k": 0.55,
+          "worstPen": 0.018,
+          "pair": {
+            "vs": "m2",
+            "pen": 0.018
+          }
+        },
+        {
+          "k": 0.6,
+          "worstPen": 0.018,
+          "pair": {
+            "vs": "m2",
+            "pen": 0.018
+          }
+        },
+        {
+          "k": 0.65,
+          "worstPen": 0.018,
+          "pair": {
+            "vs": "m2",
+            "pen": 0.018
+          }
+        },
+        {
+          "k": 0.7,
+          "worstPen": 0.018,
+          "pair": {
+            "vs": "m2",
+            "pen": 0.018
+          }
+        },
+        {
+          "k": 0.75,
+          "worstPen": 0.018,
+          "pair": {
+            "vs": "m2",
+            "pen": 0.018
+          }
+        },
+        {
+          "k": 0.8,
+          "worstPen": 0.018,
+          "pair": {
+            "vs": "m2",
+            "pen": 0.018
+          }
+        },
+        {
+          "k": 0.85,
+          "worstPen": 0.018,
+          "pair": {
+            "vs": "m2",
+            "pen": 0.018
+          }
+        },
+        {
+          "k": 0.9,
+          "worstPen": 0.018,
+          "pair": {
+            "vs": "m2",
+            "pen": 0.018
+          }
+        },
+        {
+          "k": 0.95,
+          "worstPen": 0.018,
+          "pair": {
+            "vs": "m2",
+            "pen": 0.018
+          }
+        },
+        {
+          "k": 1,
+          "worstPen": 0.018,
+          "pair": {
+            "vs": "m2",
+            "pen": 0.018
+          }
+        }
+      ]
+    }
+  ],
+  "errs": []
+}

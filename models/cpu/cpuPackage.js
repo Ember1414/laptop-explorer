@@ -1,7 +1,7 @@
 /* ============================================================
- * models/cpu/cpuPackage.js — CPU 封装
- * 金属 IHS 顶盖(高反光)+ 激光蚀刻文字、基板(墨绿 PCB + 金色触点环)、
- * LGA 触点阵列(InstancedMesh)、掀盖动画露出硅 die(晶体管网格程序化纹理)。
+ * models/cpu/cpuPackage.js — CPU 封装(FCBGA,参考 i7-1355U 类 U 系列)
+ * 基板(墨绿 PCB)+ 顶面 IHS 焊接顶盖(胶缝填角)+ 激光蚀刻文字、
+ * 底面 BGA 焊球(翻转/边缘可见)、硅 die(掀盖=结构解释动画)。
  * 掀盖动画契约:group.userData.tick(dt, t),t≈0.35s 后 IHS 升起悬停。
  * ============================================================ */
 window.LX = window.LX || {};
@@ -66,94 +66,142 @@ LX.models.cpu.dieTexture = function () {
   return _die;
 };
 
-/* ---------- 封装模型(主板上的入口与独立节点共用) ---------- */
-LX.models.cpu.package = function () {
+/* ---------- 封装模型(主板上的入口与独立节点共用) ----------
+ * 13 代 U 系列是 **FCBGA1744 焊接封装**:基板 + 金属加强框 + 裸露硅片 + 底填胶,
+ * 没有 IHS 顶盖可掀、没有 LGA 插槽、没有压杆(旧模型的插槽框/拉杆与可掀 IHS
+ * 属于虚构结构,已删除 —— ROUND3_MECHANICAL_SPEC §11 / W20)。
+ * 尺寸按封装手册的"同级别"取 35×24mm;精确封装外形需同板资料(登记 C)。
+ * 独立节点用放大版(S=1,单位=cm 级),主板用 buildBGA(scale)。 */
+LX.models.cpu.package = function (opts = {}) {
   const g = new THREE.Group();
+  const W = 1.6, D = 1.1;              // 放大版基板(对应 35×24mm 的比例)
+  const sub = 0.05;                    // 基板厚
   const rnd = LX.textures.random(50);
 
-  // 基板:墨绿 PCB
-  const substrate = LX.geo.rbox(1.6, 0.05, 1.6, MCP.pcb(), 0.012, 2);
-  substrate.position.y = 0.025;
+  // 封装基板(深色 BT 树脂 + 表面细走线)
+  const substrate = LX.geo.rbox(W, sub, D,
+    MCP.mat(0x141a1c, { metalness: 0.15, roughness: 0.55, roughnessMap: LX.textures.grain() }), 0.008, 2);
+  substrate.position.y = sub / 2;
   g.add(substrate);
 
-  // LGA 金色触点环(基板上缘、IHS 外的一圈排点,InstancedMesh)
-  const padT = [];
-  const rows = [[0.66, 26], [0.72, 30]];
-  for (const [rad, n] of rows)
-    for (let i = 0; i < n; i++) {
-      const a = (i / n) * Math.PI * 2 + (rad > 0.7 ? 0.1 : 0);
-      padT.push({
-        p: [Math.cos(a) * rad, 0.052, Math.sin(a) * rad],
-        r: [0, -a, 0], s: 0.9 + rnd() * 0.2,
-      });
-    }
-  g.add(LX.instanced.build(new THREE.CylinderGeometry(0.016, 0.016, 0.006, 8), MCP.mat(0xc9a227, { metalness: 0.95, roughness: 0.25 }), padT));
+  // 底面 BGA 焊球:沿四边可见一排(球阵藏在底面,侧视只露边缘)
+  const ballT = [];
+  for (let i = 0; i < 14; i++) {
+    const t = -W / 2 + 0.07 + i * ((W - 0.14) / 13);
+    ballT.push({ p: [t, 0.004, -D / 2 + 0.05], r: [0, 0, 0] });
+    ballT.push({ p: [t, 0.004, D / 2 - 0.05], r: [0, 0, 0] });
+  }
+  for (let i = 0; i < 9; i++) {
+    const t = -D / 2 + 0.07 + i * ((D - 0.14) / 8);
+    ballT.push({ p: [-W / 2 + 0.05, 0.004, t], r: [0, 0, 0] });
+    ballT.push({ p: [W / 2 - 0.05, 0.004, t], r: [0, 0, 0] });
+  }
+  g.add(LX.instanced.build(new THREE.SphereGeometry(0.017, 8, 6),
+    MCP.mat(0xc9a227, { metalness: 0.95, roughness: 0.28 }), ballT));
 
-  // 硅 die(被 IHS 盖住,掀盖后可见)
-  const die = LX.geo.rbox(0.85, 0.03, 0.85,
+  /* 金属加强框(stiffener):围住硅片开口的四条框边(不是四根独立的棍)。
+   * 旧实现的数组解构写错(把 x 偏移当成了深度),长出两根伸出基板外的长条。 */
+  const stiffMat = MCP.mat(0x8d949c, { metalness: 0.9, roughness: 0.34 });
+  const dieW = 0.62, dieD = 0.44;
+  const railD = (D - dieD) / 2 - 0.03;     // 前后梁深度
+  const railW = (W - dieW) / 2 - 0.03;     // 左右梁宽度
+  const bars = [
+    [W * 0.92, railD, 0, -(dieD / 2 + railD / 2)],   // 后
+    [W * 0.92, railD, 0, (dieD / 2 + railD / 2)],    // 前
+    [railW, dieD + 0.06, -(dieW / 2 + railW / 2), 0],
+    [railW, dieD + 0.06, (dieW / 2 + railW / 2), 0],
+  ];
+  for (const [bw, bd, lx, lz] of bars) {
+    const bar = LX.geo.rbox(bw, 0.028, bd, stiffMat, 0.004, 1);
+    bar.position.set(lx, sub + 0.014, lz);
+    g.add(bar);
+  }
+
+  // 裸露硅片:上面用 die 纹理(教学功能分区,标注为示意)
+  const die = LX.geo.rbox(dieW, 0.02, dieD,
     MCP.mat(0xffffff, {
-      map: LX.models.cpu.dieTexture(), metalness: 0.4, roughness: 0.28,
-      emissive: 0x223044, emissiveIntensity: 0.35,
-    }), 0.006, 1);
-  die.position.y = 0.065;
-  die.name = 'pipeline'; // 裸片 = 流水线子节点入口(不再用发光球占位)
+      map: LX.models.cpu.dieTexture(), metalness: 0.35, roughness: 0.22,
+      emissive: 0x1a2a3c, emissiveIntensity: 0.25,
+    }), 0.004, 1);
+  die.position.y = sub + 0.012;
+  die.name = 'pipeline'; // 裸片 = 流水线子节点入口
   g.add(die);
-  // die 周边小贴片电容(InstancedMesh)
-  const capT = LX.instanced.jitterGrid({
-    from: [-0.72, 0.056, -0.72], step: [0.36, 0, 0], cols: 5, rows: 1,
-    jitterP: 0.008, jitterR: 0.1, scaleRange: [0.9, 1.1], seed: 12,
-  });
-  const capRow2 = LX.instanced.jitterGrid({
-    from: [-0.72, 0.056, 0.72], step: [0.36, 0, 0], cols: 5, rows: 1,
-    jitterP: 0.008, jitterR: 0.1, scaleRange: [0.9, 1.1], seed: 13,
-  });
-  const smd = MCP.mat(0x2b2f36, { metalness: 0.5, roughness: 0.4 });
-  g.add(LX.instanced.build(new THREE.BoxGeometry(0.07, 0.012, 0.04), smd, capT));
-  g.add(LX.instanced.build(new THREE.BoxGeometry(0.07, 0.012, 0.04), smd, capRow2));
 
-  // IHS 金属顶盖:高反光 + 激光蚀刻文字
-  const ihsGroup = new THREE.Group();
-  const ihsTexC = document.createElement('canvas');
-  ihsTexC.width = 256; ihsTexC.height = 256;
-  const ig = ihsTexC.getContext('2d');
-  ig.fillStyle = '#b9c1cb';
-  ig.fillRect(0, 0, 256, 256);
-  ig.fillStyle = '#8d959f';
-  ig.font = 'bold 22px monospace';
-  ig.fillText('LX CORE i9', 30, 60);
-  ig.font = '14px monospace';
-  ig.fillText('SRG19 3.90GHZ', 30, 90);
-  ig.fillText('X210', 30, 114);
-  // 蚀刻点阵
-  for (let i = 0; i < 8; i++)
-    for (let j = 0; j < 8; j++)
-      if ((i * 8 + j) % 3 !== 0) ig.fillRect(150 + i * 8, 150 + j * 8, 5, 5);
-  const ihsTex = new THREE.CanvasTexture(ihsTexC);
-  ihsTex.encoding = THREE.sRGBEncoding;
+  // 底填胶(underfill):die 四周一圈深色胶,边缘自然外溢
+  const ufMat = MCP.mat(0x2a2118, { metalness: 0.05, roughness: 0.85 });
+  for (const [ux, uz, uw, ud] of [
+    [0, -dieD / 2 - 0.008, dieW + 0.03, 0.018],
+    [0, dieD / 2 + 0.008, dieW + 0.03, 0.018],
+    [-dieW / 2 - 0.008, 0, 0.018, dieD + 0.03],
+    [dieW / 2 + 0.008, 0, 0.018, dieD + 0.03],
+  ]) {
+    const uf = LX.geo.rbox(uw, 0.012, ud, ufMat, 0.005, 1);
+    uf.position.set(ux, sub + 0.004, uz);
+    g.add(uf);
+  }
 
-  const ihs = LX.geo.rbox(1.1, 0.07, 1.1,
-    MCP.mat(0xd7dde4, { metalness: 0.96, roughness: 0.16, map: ihsTex, roughnessMap: LX.textures.brushed() }),
-    0.016, 3);
-  ihs.position.y = 0.115;
-  ihsGroup.add(ihs);
-  // IHS 下的焊接阴影裙边
-  const skirt = LX.geo.rbox(1.18, 0.015, 1.18, MCP.mat(0x8f97a2, { metalness: 0.85, roughness: 0.35 }), 0.008, 1);
-  skirt.position.y = 0.078;
-  ihsGroup.add(skirt);
-  g.add(ihsGroup);
+  // 基板表面贴片电容(封装内去耦):两排
+  const smd = MCP.mat(0x2b2f36, { metalness: 0.5, roughness: 0.45 });
+  for (const sz of [-D * 0.36, D * 0.36]) {
+    const arr = LX.instanced.jitterGrid({
+      from: [-W * 0.36, sub + 0.004, sz], step: [0.14, 0, 0], cols: 5, rows: 1,
+      jitterP: 0.004, jitterR: 0.06, scaleRange: [0.92, 1.06], seed: 12,
+    });
+    g.add(LX.instanced.build(new THREE.BoxGeometry(0.06, 0.012, 0.03), smd, arr));
+  }
 
-  // 掀盖动画:IHS 升起 + 倾斜悬停,t≈0.35s 起持续 1.6s
-  g.userData.tick = (dt, t) => {
-    const e = LX.Ease.outCubic(Math.min(Math.max((t - 0.35) / 1.6, 0), 1));
-    ihsGroup.position.y = 0.75 * e;
-    ihsGroup.position.z = 0.35 * e;
-    ihsGroup.rotation.x = -0.42 * e;
-    ihsGroup.rotation.z = 0.1 * e;
-  };
+  // 基板边缘金焊盘(封装边缘的可焊侧壁,不是整圈金线)
+  const edgeT = [];
+  for (let i = 0; i < 12; i++) {
+    const t = -W / 2 + 0.09 + i * ((W - 0.18) / 11);
+    edgeT.push({ p: [t, sub * 0.5, -D / 2 + 0.008], r: [0, 0, 0] });
+    edgeT.push({ p: [t, sub * 0.5, D / 2 - 0.008], r: [0, 0, 0] });
+  }
+  g.add(LX.instanced.build(new THREE.BoxGeometry(0.035, 0.008, 0.012),
+    MCP.mat(0xc9a227, { metalness: 0.9, roughness: 0.3 }), edgeT));
+
+  // 教学可见度:没有任何自动掀盖/自动脱离动画(焊接件不可拆)
+  g.userData.noTeardown = true;
+  void rnd;
   return g;
 };
 
-// 主板上的 CPU:同封装,但作为 'cpu' 入口组
+/* ---------- 裸片上的教学区域标记 ----------
+ * 用途:核显(gpu)与平台 I/O(chipset)都在同一封装内,不能凭空多摆芯片。
+ * 这里用"裸片上的细线定位框 + 命中盒"表示区域,并明确它是**教学叠加层**:
+ * 不是实物丝印,也不代表 die 内真实版图边界(见 docs/round3/pcb/GAPS.md)。
+ */
+LX.models.cpu.regionMarker = function (name, cx, cz, w, d, y) {
+  const g = new THREE.Group();
+  g.name = name;
+  /* 区域标记必须是**贴在裸片表面的一圈细线**,不能抬起来:
+   * 之前 0.55 不透明度 + 6mm 宽的亮蓝框浮在 die 上方,在主板视图里看着
+   * 就像"CPU 上面又叠了一颗 GPU 芯片"(用户反馈)。改成 0.5mm 细线、30% 不透明度。 */
+  const mat = new THREE.MeshBasicMaterial({ color: 0x7fd4ff, transparent: true, opacity: 0.30, depthWrite: false });
+  const t = 0.0022;
+  const seg = [[w, t, 0, -d / 2], [w, t, 0, d / 2], [t, d, -w / 2, 0], [t, d, w / 2, 0]];
+  for (const [sw, sd, ox, oz] of seg) {
+    const bar = new THREE.Mesh(new THREE.BoxGeometry(sw, 0.0006, sd), mat);
+    bar.position.set(cx + ox, y + 0.0005, cz + oz);
+    bar.userData.noOutline = true;
+    g.add(bar);
+  }
+  const hit = new THREE.Mesh(new THREE.BoxGeometry(w, 0.006, d), new THREE.MeshBasicMaterial({ visible: false }));
+  hit.position.set(cx, y, cz);
+  hit.userData.isHitbox = true;
+  g.add(hit);
+  return g;
+};
+
+// 主板上的 CPU:同封装缩放到 35×24mm(1 单位 = 100mm)
+LX.models.cpu.buildBGA = function () {
+  const pkg = LX.models.cpu.package();
+  const g = new THREE.Group();
+  g.add(pkg);
+  g.scale.setScalar(0.22);
+  return g;
+};
+
 LX.models.cpu.build = function () {
   const pkg = LX.models.cpu.package();
   const g = new THREE.Group();

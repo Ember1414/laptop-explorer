@@ -1,0 +1,29 @@
+{
+  "date": "2026-10-25",
+  "pipeline": "颜色统一后(ColorManagement.legacyMode=false, ?legacy=1 可回退)",
+  "condition": "IAB Chromium 1440×900 CSS, DPR 1, 手动高清(q=0, r=1.5, 缓冲 2160×1350), studio 环境",
+  "method": "每节点 navigateTo → 该节点可见面板的按钮全部点击、range 滑杆全部拉满触发 input → 解锁过渡/跟随镜头 → 渲染帧截图(720×450 覆盖样)+ 错误计数",
+  "result": {
+    "nodesSwept": 36,
+    "builtFailures": 0,
+    "newErrors": 0,
+    "panelsExercised": 19,
+    "panelButtonsClicked": 36,
+    "slidersDriven": 6
+  },
+  "panelCoverage": {
+    "charger-panel": 0, "keyswitch-panel": 2, "touchpad-panel": 1, "camera-panel": 1,
+    "display-panel": 4, "teardown-panel": 3, "codec-panel": 2, "asm-panel": 3,
+    "alu-panel": 3, "transistor-panel": 3, "tube-panel": 1, "cache-panel": 2,
+    "battery-panel": 2, "cooling-panel": 1, "speaker-panel": 2, "nand-panel": 2,
+    "ramarray-panel": 2, "cell-panel": 3
+  },
+  "noPanelNodes": ["laptop", "keyboard", "mouse", "hinge", "motherboard", "vrm", "gpu", "raster", "rom", "chipset", "wifi", "cpu", "registers", "battery", "speaker", "m2", "memory"],
+  "notes": [
+    "screen 与 display 共用 display-panel(E04 别名)——两个入口面板均可见且按钮生效",
+    "interior 截图捕捉到拆装进行中状态(按钮真实推进流程);相机因冒烟解锁可能处于飞行中断帧,不作为取景验收图",
+    "ramarray-panel 的数字输入框(行/列)未在本冒烟中驱动,归入逐节点功能验收",
+    "IAB 自动重载会在重负载时中断单格扫描(工作流记忆 #18),已用即时落盘策略规避数据丢失"
+  ],
+  "boundary": "本冒烟证明'主操作可触发且不报错',不替代每节点操作结果正确性的人工验收(ROUND2_MODULE_ACCEPTANCE.md 矩阵)"
+}

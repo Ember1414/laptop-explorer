@@ -1,13 +1,15 @@
 /* ============================================================
- * models/graphics/gpu.js — GPU 芯片
- * 比 CPU 更大的裸片 + 环绕四周的 GDDR 显存颗粒 + 高密度走线区。
- * 板上组名 'gpu' = 子节点入口(下钻光栅化管线与显示面板)。
+ * models/graphics/gpu.js — 集成显卡(Iris Xe 核显)区域放大视图
+ * E06 修正:本机配置为 CPU 封装内集成显卡(共享 LPDDR5,无独立显存)。
+ * 旧版"比 CPU 更大的裸片 + 环绕 GDDR6X 颗粒"是独显几何,与规格表矛盾;
+ * 现为 CPU 封装内 GPU 裸片区域的放大示意:EU 阵列 + 共享内存 PHY 条带,
+ * 无任何独立显存颗粒。板上组名 'gpu' = 子节点入口(下钻管线与显示面板)。
  * ============================================================ */
 window.LX = window.LX || {};
 LX.models = LX.models || {};
 LX.models.gpu = {};
 
-// GPU 专用 die 纹理:着色器核心阵列更密集、更均匀
+// GPU 专用 die 纹理:EU 执行单元阵列(集成显卡规模,远小于独显 die)
 let _gpuDie = null;
 LX.models.gpu.dieTexture = function () {
   if (_gpuDie) return _gpuDie;
@@ -18,10 +20,10 @@ LX.models.gpu.dieTexture = function () {
   const rnd = LX.textures.random(21);
   g.fillStyle = '#0d1119';
   g.fillRect(0, 0, S, S);
-  // 大面积着色器核心阵列(规律网格,比 CPU 更密)
+  // EU 阵列:8 组 × 每组 10 个 EU 小块(共 80 EU,与规格表一致)
   for (let zx = 0; zx < 4; zx++)
-    for (let zy = 0; zy < 3; zy++) {
-      const x = 24 + zx * 122, y = 20 + zy * 160, w = 108, h = 144;
+    for (let zy = 0; zy < 2; zy++) {
+      const x = 24 + zx * 122, y = 20 + zy * 118, w = 108, h = 100;
       g.fillStyle = zx % 2 === zy % 2 ? '#152338' : '#131f30';
       g.fillRect(x, y, w, h);
       g.strokeStyle = 'rgba(150,200,255,0.28)';
@@ -38,14 +40,14 @@ LX.models.gpu.dieTexture = function () {
       }
       g.restore();
     }
-  // 中间显存控制器条带
+  // 底部:媒体引擎 + 共享内存 PHY(集成显卡显存走封装内互连,不挂独立颗粒)
   g.fillStyle = '#1c2a1e';
-  g.fillRect(24, 210, 460, 80);
+  g.fillRect(24, 268, 460, 80);
   g.strokeStyle = 'rgba(200,220,255,0.3)';
-  g.strokeRect(24, 210, 460, 80);
+  g.strokeRect(24, 268, 460, 80);
   g.font = '16px monospace';
   g.fillStyle = 'rgba(200,230,255,0.7)';
-  g.fillText('LX GPU · 5120 ALU · GDDR6X', 60, 256);
+  g.fillText('Iris Xe · 80 EU · 共享 LPDDR5', 60, 312);
   _gpuDie = new THREE.CanvasTexture(c);
   _gpuDie.encoding = THREE.sRGBEncoding;
   return _gpuDie;
@@ -56,12 +58,12 @@ LX.models.gpu.build = function () {
   const g = new THREE.Group();
   g.name = 'gpu'; // 主板上的子节点入口
 
-  // GPU 基板(比 CPU 大)
-  const substrate = LX.geo.rbox(1.0, 0.018, 0.9, M.mat(0x35604a, { metalness: 0.2, roughness: 0.6 }), 0.008, 1);
+  // CPU 封装基板局部(集成显卡与 CPU 同封装:深色封装基板,非 PCB 绿)
+  const substrate = LX.geo.rbox(1.0, 0.018, 0.9, M.mat(0x24313f, { metalness: 0.2, roughness: 0.6 }), 0.008, 1);
   substrate.position.y = 0.009;
   g.add(substrate);
 
-  // 大裸片(GPU 专用纹理)
+  // GPU 裸片区域(封装内,占用封装一角:EU 阵列纹理)
   const die = LX.geo.rbox(0.62, 0.026, 0.52,
     M.mat(0xffffff, {
       map: LX.models.gpu.dieTexture(), metalness: 0.35, roughness: 0.26,
@@ -71,29 +73,15 @@ LX.models.gpu.build = function () {
   die.name = 'raster'; // 裸片 = 光栅化管线子节点入口(板上复用时无副作用)
   g.add(die);
 
-  // GDDR 显存颗粒:环绕裸片四周(上 2 下 2)
-  const gddrMat = M.mat(0x171a20, { metalness: 0.25, roughness: 0.55, roughnessMap: LX.textures.grain() });
-  const gddrPos = [[-0.3, -0.34], [0.06, -0.34], [-0.3, 0.34], [0.06, 0.34]];
-  gddrPos.forEach(([x, z], i) => {
-    const chip = LX.geo.rbox(0.26, 0.03, 0.16, gddrMat, 0.005, 1);
-    chip.position.set(x + 0.12, 0.034, z);
-    const cv = document.createElement('canvas');
-    cv.width = 128; cv.height = 64;
-    const cg = cv.getContext('2d');
-    cg.fillStyle = '#171a20'; cg.fillRect(0, 0, 128, 64);
-    cg.fillStyle = '#8fa0b8'; cg.font = 'bold 20px monospace';
-    cg.fillText('GDDR6', 18, 40);
-    const tex = new THREE.CanvasTexture(cv);
-    tex.encoding = THREE.sRGBEncoding;
-    const face = new THREE.Mesh(new THREE.PlaneGeometry(0.24, 0.14),
-      M.mat(0xffffff, { map: tex, roughness: 0.5, metalness: 0.1 }));
-    face.rotation.x = -Math.PI / 2;
-    face.position.set(x + 0.12, 0.05, z);
-    g.add(chip, face);
-    void i;
+  // 共享内存 PHY 接口条带(显存数据经封装内互连通往 LPDDR5,不是独立颗粒)
+  const phyMat = M.mat(0x171a20, { metalness: 0.25, roughness: 0.55, roughnessMap: LX.textures.grain() });
+  [[-0.28, -0.36], [0.04, -0.36], [-0.28, 0.36], [0.04, 0.36]].forEach(([x, z]) => {
+    const strip = LX.geo.rbox(0.26, 0.026, 0.12, phyMat, 0.004, 1);
+    strip.position.set(x + 0.12, 0.032, z);
+    g.add(strip);
   });
 
-  // 供电小电感排(GPU 上方一排)
+  // 供电小电感排(核显供电轨)
   for (let i = 0; i < 4; i++) {
     const ind = LX.geo.cyl(0.022, 0.03, M.mat(0x1b1d22, { metalness: 0.3, roughness: 0.7, roughnessMap: LX.textures.grain() }), 12);
     ind.position.set(-0.4 + i * 0.1, 0.05, -0.18);
