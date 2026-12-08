@@ -14,3 +14,6 @@ tools/actions-*.json
 *.jpg
 *.jpeg
 *.webp
+
+# 例外:README 展示图(手工精选、已压缩,共约 430KB)
+!docs/images/*.jpg
